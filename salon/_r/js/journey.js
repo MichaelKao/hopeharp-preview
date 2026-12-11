@@ -99,7 +99,7 @@
       const done = sets.every((s, j) => answered(j));
       wrap.classList.toggle('fs-done', done);
       if (done) { strs.forEach((s) => s.classList.add('on')); wrap.classList.add('fs-done'); pos.textContent = '三題都答完了，結果在下面。'; setTimeout(() => { const r = $('#finder-result'); track('finder_complete', { best: r ? r.dataset.best || '' : '', next: r ? r.dataset.next || '' : '' }); }, 0); }
-      else { go(at, false); if (byPtr && k < sets.length - 1) timer = setTimeout(() => { if (at === k && sets[k].contains(d.activeElement)) go(k + 1, true); }, still() ? 0 : 260); }
+      else { go(at, false); if (byPtr && k < sets.length - 1) timer = setTimeout(() => { const ae = d.activeElement; if (at === k && (!ae || ae === d.body || sets[k].contains(ae))) go(k + 1, true); /* Safari 點選項不會把焦點給 radio（停在 body） */ }, still() ? 0 : 260); }
     });
     // 改答案：結果出來之後，點進度的弦或「上一題」回去
     strs.forEach((s, k) => s.addEventListener('click', () => go(k, true)));
