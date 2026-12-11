@@ -1,0 +1,347 @@
+/* v4「豎琴問答」：文章頁（.kn-*，像書頁一樣安靜的閱讀版型）與索引頁（.kq-*，照讀者的問題排，不是卡片牆）。
+   只用 v4.css 的變數。art-body／art-end／faq-item／faq-a 是和 SEO 層約好的名字，其餘都是這一頁自己的。 */
+
+/* ════════ 文章頁 ════════ */
+.kn-top { padding: clamp(.25rem, 1.6vw, 1.75rem) 0 clamp(1.25rem, 3vw, 2.5rem); border-bottom: 1px solid var(--hair); }
+.kn-top .crumbs { margin-bottom: .35em; }
+.kn-top h1 { font-size: clamp(1.625rem, 1.12rem + 2.5vw, 3.125rem); line-height: 1.35; max-width: 21em; margin-bottom: .6em; }
+.kn-by { display: grid; gap: 14px; }
+.kn-by .host img { width: 52px; height: 52px; }
+.kn-by .host span { font-size: var(--fs-xs); }
+@media (min-width: 700px) { .kn-by { display: flex; align-items: center; gap: 28px; } }
+.kn-lead { margin: 1.1em 0 0; max-width: var(--read); font-size: var(--fs-md); line-height: 1.85; }
+.kn-meta { margin: .6em 0 0; font-size: var(--fs-sm); color: var(--t3); }
+
+.kn-grid { display: grid; padding-block: clamp(1.25rem, 3vw, 3rem) var(--sec); }
+.kn-main { min-width: 0; }
+.kn-side { display: none; }
+@media (min-width: 1100px) {
+  .kn-grid { grid-template-columns: minmax(0, 1fr) 19rem; column-gap: 4.5rem; align-items: start; }
+  .kn-side { display: block; position: sticky; top: calc(var(--hd) + 24px); max-height: calc(100vh - var(--hd) - 120px); overflow-y: auto; padding-right: 4px; }
+}
+
+/* 目錄：手機是收合的一塊；寬螢幕由 knowledge.js 搬到右欄並展開 */
+.kn-toc { max-width: var(--read); margin: 0 0 1.75rem; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--hair-2); }
+.kn-toc summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; min-height: 60px; font: 700 var(--fs-lg)/1.4 var(--serif); letter-spacing: .04em; }
+.kn-toc summary::-webkit-details-marker { display: none; }
+.kn-toc summary small { font: 400 var(--fs-xs)/1.4 var(--sans); color: var(--t3); letter-spacing: .02em; }
+.kn-toc summary::after { content: "＋"; margin-left: auto; padding: 0 4px; font: 700 1.5rem/1 var(--sans); color: var(--red); }
+.kn-toc[open] summary::after { content: "－"; }
+.kn-toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+.kn-toc li { counter-increment: t; border-top: 1px solid var(--hair); }
+.kn-toc li a { display: grid; grid-template-columns: 1.9em 1fr; align-items: start; min-height: 52px; padding: 11px 0; text-decoration: none; line-height: 1.6; font-size: var(--fs-md); }
+.kn-toc li a::before { content: counter(t); font: 700 1.2rem/1.5 var(--serif); color: var(--red); }
+.kn-toc li a:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.kn-toc li a[aria-current] { font-weight: 700; }
+@media (min-width: 1100px) {
+  .kn-side .kn-toc { margin: 0; border-bottom: 0; }
+  .kn-side .kn-toc summary { cursor: default; min-height: 52px; pointer-events: none; }
+  .kn-side .kn-toc summary::after { content: none; }
+  .kn-side .kn-toc li a { min-height: 48px; padding: 9px 0 9px 10px; font-size: var(--fs-sm); grid-template-columns: 1.7em 1fr; border-left: 3px solid transparent; }
+  .kn-side .kn-toc li a[aria-current] { border-left-color: var(--red); }
+}
+.kn-side-ask { display: grid; gap: 10px; padding-top: 18px; border-top: 3px solid var(--ink); }
+.kn-side-toc + .kn-side-ask { margin-top: 0; border-top: 1px solid var(--hair-2); }
+.kn-side-ask p { margin: 0; font-size: var(--fs-sm); color: var(--t2); line-height: 1.6; }
+
+/* 正文：手機 19px、桌機 20px，行高 1.95，一行最長 41rem */
+.art-body { font-size: 1.1875rem; line-height: 1.95; overflow-wrap: break-word; }
+@media (min-width: 1100px) { .art-body { font-size: 1.25rem; } }
+.art-body > * { max-width: var(--read); }
+.art-body p { margin: 0 0 1.15em; }
+.art-body ul, .art-body ol { margin: 0 0 1.3em; padding-left: 1.35em; }
+.art-body li { margin-bottom: .55em; padding-left: .15em; }
+.art-body li::marker { color: var(--red); font-weight: 700; }
+.art-body li > ul, .art-body li > ol { margin: .5em 0 0; }
+.art-body strong { font-weight: 700; }
+.art-body h2 { margin: 2.4em 0 .75em; padding-top: .8em; border-top: 3px solid var(--ink); font-size: clamp(1.5rem, 1.32rem + .9vw, 2.125rem); line-height: 1.45; scroll-margin-top: calc(var(--hd) + 12px); }
+.art-body > h2:first-child, .art-body > .kn-ans:first-child { margin-top: 0; }
+.kn-toc + .art-body > h2:first-child { padding-top: 0; border-top: 0; }
+.art-body h3 { margin: 1.9em 0 .55em; font-size: clamp(1.3125rem, 1.24rem + .35vw, 1.5rem); line-height: 1.55; }
+.art-body h4 { margin: 1.6em 0 .4em; font-size: 1.1875rem; font-family: var(--sans); }
+.art-body a { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.art-body a:hover { color: var(--red-dk); }
+.art-body img { margin: 1.5em 0; }
+.art-body blockquote { margin: 1.4em 0; padding-left: 1em; border-left: 3px solid var(--red); color: var(--t2); }
+/* 文章原有的「先看結論」那一段：包成一塊，讓人第一眼就看到答案 */
+.kn-ans { margin: 0 0 2em; padding: 1.1em 1.15em 1.2em; background: var(--soft); border-left: 4px solid var(--red); }
+.kn-ans > h2 { margin: 0 0 .6em; padding: 0; border: 0; font-size: clamp(1.375rem, 1.26rem + .55vw, 1.75rem); }
+.kn-ans > :last-child { margin-bottom: 0; }
+.kn-ans + h2 { margin-top: 0; }
+/* 導覽句：「只想知道 X？請看另一篇」 */
+.kn-point { padding: .7em 0 .7em 1em; border-left: 4px solid var(--ink); color: var(--t2); }
+/* 回到目錄（knowledge.js 執行時才加） */
+.kn-up { margin: 1.4em 0 0 !important; }
+.kn-up a { display: inline-flex; align-items: center; gap: .4em; min-height: 48px; padding-right: 8px; font-size: var(--fs-sm); font-weight: 700; color: var(--t2); text-decoration-color: var(--hair-2); }
+.kn-up a::before { content: "↑"; color: var(--red); }
+@media (min-width: 1100px) { .kn-up { display: none; } }
+
+/* 表格：字不縮；放不下就在自己的框裡左右滑 */
+.kn-tbl { margin: 1.5em 0 1.7em; }
+.kn-tbl table { font-size: var(--fs-md); }
+.kn-tbl td, .kn-tbl th { line-height: 1.7; }
+.kn-tbl td:first-child { font-weight: 700; }
+/* 三欄以上的表：手機改成「一列一塊」，第一格當標題，其餘左邊標欄名（.facts 的讀法） */
+@media (max-width: 699px) {
+  .kn-rows { border: 0; border-radius: 0; background: none; overflow: visible; }
+  .kn-rows table, .kn-rows tbody, .kn-rows tr, .kn-rows td { display: block; }
+  .kn-rows thead { display: none; }
+  .kn-rows tbody { border-top: 3px solid var(--ink); }
+  .kn-rows tr { padding: 14px 0 12px; border-bottom: 1px solid var(--hair-2); }
+  .kn-rows td { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); column-gap: 12px; padding: 4px 0; border: 0; white-space: normal; font-weight: 400; }
+  .kn-rows td::before { content: attr(data-label); color: var(--t3); font-size: var(--fs-xs); line-height: 1.9; }
+  .kn-rows td:first-child { display: block; padding-bottom: 6px; font: 700 var(--fs-lg)/1.5 var(--serif); letter-spacing: .03em; }
+  .kn-rows td:first-child::before { content: none; }
+  .kn-two td { display: block; }
+  .kn-two td::before { content: none; }
+}
+/* 七欄以上的大表（規格總表）：任何寬度都不做成要左右滑的表格，改成「一台一塊」，平板以上一塊排兩欄 */
+@media (min-width: 700px) {
+  .kn-many { border: 0; border-radius: 0; background: none; overflow: visible; }
+  .kn-many table, .kn-many tbody { display: block; }
+  .kn-many thead { display: none; }
+  .kn-many tbody { border-top: 3px solid var(--ink); }
+  .kn-many tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; padding: 16px 0 12px; border-bottom: 1px solid var(--hair-2); }
+  .kn-many td { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); column-gap: 12px; padding: 4px 0; border: 0; white-space: normal; font-weight: 400; }
+  .kn-many td::before { content: attr(data-label); color: var(--t3); font-size: var(--fs-xs); line-height: 1.9; }
+  .kn-many td:first-child { display: block; grid-column: 1 / -1; padding-bottom: 6px; font: 700 var(--fs-lg)/1.5 var(--serif); }
+  .kn-many td:first-child::before { content: none; }
+}
+
+/* 問答（文章裡的「常見問題」與索引頁的八題）：全部攤開，不用點 */
+.kn-faq { max-width: var(--read); border-top: 3px solid var(--ink); }
+.kn-faq .faq-item { padding: 18px 0 20px; border-bottom: 1px solid var(--hair-2); }
+.kn-faq .faq-item h3 { display: grid; grid-template-columns: 1.7em 1fr; margin: 0 0 .45em; font-size: clamp(1.25rem, 1.2rem + .3vw, 1.4375rem); line-height: 1.6; }
+.kn-faq .faq-item h3::before { content: "問"; color: var(--red); }
+.kn-faq .faq-a { padding-left: 0; color: var(--t2); }
+.kn-faq .faq-a > :last-child { margin-bottom: 0; }
+@media (min-width: 700px) { .kn-faq .faq-a { padding-left: 2.1em; } }
+
+/* 下一步（依文章主題換內容） */
+.art-end { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.kn-next { max-width: 50rem; margin-inline: calc(-1 * var(--gap)); padding: clamp(1.75rem, 4vw, 2.75rem) var(--gap); background: var(--soft); }
+@media (min-width: 700px) { .kn-next { margin-inline: 0; padding-inline: clamp(1.75rem, 4vw, 2.75rem); } }
+.kn-next h2 { font-size: var(--fs-xl); margin-bottom: .4em; }
+.kn-next-lead { margin: 0 0 1.2em; color: var(--t2); max-width: 34em; }
+.kn-next .facts, .kn-next .steps, .kn-harps { margin-bottom: 22px; }
+.kn-next .facts dd { line-height: 1.7; }
+.kn-next .facts > div { border-bottom-color: var(--hair-2); }
+.kn-next-x { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 12px 0 0; }
+.kn-harps { list-style: none; margin-top: 0; padding: 0; border-top: 3px solid var(--ink); }
+.kn-harps li { border-bottom: 1px solid var(--hair-2); }
+.kn-harp { display: grid; grid-template-columns: 60px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 12px 0; text-decoration: none; }
+.kn-harp img { grid-row: span 2; width: 60px; height: 80px; object-fit: cover; border-radius: var(--r-s); background: var(--white); }
+.kn-harp b { display: block; font: 700 var(--fs-lg)/1.4 var(--serif); letter-spacing: .03em; }
+.kn-harp-m { display: block; font-size: var(--fs-sm); line-height: 1.55; color: var(--t2); }
+.kn-harp-p { font-weight: 700; font-size: var(--fs-lg); line-height: 1.5; white-space: nowrap; }
+.kn-harp:hover b { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+@media (min-width: 560px) { .kn-harp { grid-template-columns: 60px minmax(0, 1fr) auto; } .kn-harp img { grid-row: auto; } }
+
+/* 接著看（文章頁）與索引頁的問題列：標題＋一行說明，細線分開 */
+.kn-rel { max-width: 50rem; margin-top: clamp(2.5rem, 6vw, 4rem); }
+.kn-rel h2 { font-size: var(--fs-xl); margin-bottom: .6em; }
+.kn-list, .kq-list { border-top: 3px solid var(--ink); }
+.kn-q, .kq-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: start; padding: 16px 0 17px; border-bottom: 1px solid var(--hair-2); text-decoration: none; }
+.kn-q h3, .kq-row h3 { margin: 0; font-size: clamp(1.25rem, 1.19rem + .3vw, 1.4375rem); line-height: 1.5; letter-spacing: .03em; }
+.kn-q p, .kq-row p { margin: 5px 0 0; font-size: var(--fs-sm); line-height: 1.65; color: var(--t2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.kn-q > .ic, .kq-row > .ic { color: var(--red); margin-top: 7px; }
+.kn-q:hover h3, .kq-row:hover h3 { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.kn-all { margin: 10px 0 0; }
+.kn-bar p { flex: 1 1 0; min-width: 0; overflow: hidden; }
+.kn-bar small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kn-bar .btn { padding-inline: 1em; white-space: nowrap; }
+@media (max-width: 379px) { .kn-bar small { display: none; } .kn-bar .btn { padding-inline: .7em; } .kn-bar .btn .ic { display: none; } }
+
+/* ════════ 索引頁 ════════ */
+.kq-top { padding: clamp(.25rem, 1.6vw, 1.75rem) 0 clamp(1.5rem, 3.5vw, 3rem); border-bottom: 1px solid var(--hair); }
+.kq-top .crumbs { margin-bottom: .35em; }
+.kq-top h1 { margin: 0 0 .5em; font: 700 var(--fs-sm)/1.5 var(--sans); letter-spacing: .1em; color: var(--red); }
+.kq-say { margin: 0 0 .3em; font: 700 clamp(2rem, 1.25rem + 3.6vw, 4.25rem)/1.25 var(--serif); letter-spacing: .04em; }
+.kq-say span { display: block; }
+.kq-lead { margin: 1.1em 0 0; font-size: var(--fs-md); max-width: 26em; }
+.kq-find { margin-top: .6em; max-width: 38rem; }
+.kq-find label { display: block; margin-bottom: 6px; font-weight: 700; font-size: var(--fs-sm); }
+.kq-find-in { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 6px 0 14px; border: 2px solid var(--ink); border-radius: var(--r); background: var(--white); }
+.kq-find-in:focus-within { outline: 3px solid var(--red); outline-offset: 3px; }
+.kq-find-in > .ic { color: var(--t3); }
+.kq-find input { flex: 1; min-width: 0; height: 56px; padding: 0; border: 0; background: none; font-size: var(--fs-lg); outline: none; -webkit-appearance: none; appearance: none; }
+.kq-find input::placeholder { color: var(--t3); opacity: 1; }
+.kq-find input::-webkit-search-cancel-button { display: none; }
+.kq-clear { flex: none; min-width: 64px; min-height: 48px; border: 0; background: none; font-weight: 700; font-size: var(--fs-sm); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.kq-by { display: grid; gap: 12px; margin-top: 1.1em; }
+.kq-by .host img { width: 52px; height: 52px; }
+@media (min-width: 700px) { .kq-by { display: flex; align-items: center; gap: 28px; } }
+.kq-status { margin-top: clamp(1.25rem, 3vw, 2rem); margin-bottom: 0; font: 700 var(--fs-xl)/1.4 var(--serif); letter-spacing: .04em; }
+.kq-six .door b { font-size: clamp(1.25rem, 1.19rem + .3vw, 1.4375rem); line-height: 1.5; }
+.kq-six .door-m { margin-top: 4px; font-size: var(--fs-sm); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.kq-topsec .head { margin-bottom: 1.1rem; }
+.kq-all .head { margin-bottom: 1rem; }
+.kq-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.kq-jump a { display: inline-flex; align-items: center; gap: .5em; min-height: 48px; padding: 0 14px; border: 1px solid var(--hair-2); border-radius: var(--r); background: var(--bg); text-decoration: none; font-weight: 700; font-size: var(--fs-sm); }
+.kq-jump a:hover { border-color: var(--ink); }
+.kq-jump small { font-weight: 400; font-size: var(--fs-xs); color: var(--t3); }
+.kq-group { margin-top: clamp(2.25rem, 5vw, 4rem); scroll-margin-top: calc(var(--hd) + 16px); }
+body.kq-searching .kq-group { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.kq-group-h h2 { font-size: var(--fs-xl); margin-bottom: .2em; }
+.kq-group-h p { margin: 0 0 .9em; font-size: var(--fs-sm); color: var(--t2); line-height: 1.6; }
+@media (min-width: 1000px) {
+  .kq-group, .kq-faq-in { display: grid; grid-template-columns: 17rem minmax(0, 1fr); column-gap: 64px; align-items: start; }
+  .kq-group-h { position: sticky; top: calc(var(--hd) + 24px); padding-top: 14px; border-top: 3px solid var(--ink); }
+  .kq-faq-in .head { position: sticky; top: calc(var(--hd) + 24px); }
+  .kq-faq-in .kn-faq { max-width: none; }
+}
+.kq-none { margin-top: 2rem; padding-top: 1.5rem; border-top: 3px solid var(--ink); }
+.kq-none p { font: 700 var(--fs-lg)/1.6 var(--serif); }
+.kq-faq .head h2 { font-size: var(--fs-xl); }
+.kq-ask h2 { margin-bottom: .4em; }
+.kq-ask h2 span { display: block; }
+
+/* ════════ 童話手繪層（DESIGN-V4.md 第九、十節）════════
+   插畫是氣氛：都放在紙色上、不壓字、不進深色區塊。
+   第二輪：兩種頁面都用「窗邊書桌」大場景開頭（ctx.scene('desk')，共用的 .top-scene）。
+   場景圖的實際筆觸：主體從圖寬 45% 起，30–45% 還有幾張飄出來的樂譜 ⇒ 字的欄寬要讓到樂譜左邊，不只是避開主體。 */
+
+/* 手機與平板（<1000px）：場景是一條滿版的「畫帶」，放大裁進主體（不是整張縮小貼在角落），上下邊緣淡出到紙色。
+   圖最寬只放到檔案本身的 900px，不放大。 */
+@media (max-width: 999px) {
+  .kn-top.top-scene .scene-art, .kq-top.top-scene .scene-art {
+    position: relative; overflow: hidden; margin: 0 calc(-1 * var(--gap)) 2px; height: clamp(150px, 42vw, 300px);
+    -webkit-mask-image: linear-gradient(#0000, #000 16%, #000 84%, #0000); mask-image: linear-gradient(#0000, #000 16%, #000 84%, #0000);
+  }
+  .kn-top.top-scene .scene-art img, .kq-top.top-scene .scene-art img {
+    position: absolute; right: -3%; top: 50%; transform: translateY(-50%); width: min(122%, 900px); max-width: none; height: auto; object-fit: fill;
+  }
+  /* 文章頁：比較矮的一條（標題、署名、LINE 按鈕都要留在第一個畫面） */
+  .kn-top.top-scene .scene-art { height: clamp(104px, 29vw, 220px); }
+  .kn-top.top-scene .scene-art img { width: min(132%, 900px); transform: translateY(-41%); }
+}
+@media (max-width: 359px) { .kn-top.top-scene .scene-art, .kq-top.top-scene .scene-art { margin-top: 14px; } }
+
+/* ── 文章頁：章節開頭。桌機＝場景在標題區右邊（比首頁矮），章名、標題、署名、LINE 在左邊乾淨的紙上；導言在場景下面，滿寬的閱讀欄 ── */
+.kn-top.top-scene { padding: clamp(.25rem, 1.6vw, 1.25rem) 0 clamp(1.25rem, 3vw, 2.5rem); border-bottom: 1px solid var(--hair); }
+.kn-top.top-scene .kn-open2 { display: block; min-height: 0; }
+.kn-top.top-scene .w, .kq-top.top-scene .w { grid-template-columns: minmax(0, 1fr); }
+.kn-ch { margin: 0 0 .35em; }
+.kn-ch .chap { margin: 0; }
+@media (max-width: 999px) { .kn-top .kn-by .btn { order: -1; } }
+@media (min-width: 1000px) {
+  .kn-top.top-scene .kn-open { min-height: calc(min(100vw - 2 * var(--gap), var(--maxw)) * .336); align-content: center; padding-block: 8px 20px; }
+  .kn-top.top-scene .scene-art { right: -4%; bottom: 0; width: 78%; }
+  .kn-top.top-scene .kn-open > :not(.scene-art) { max-width: 48.5%; }
+  .kn-top.top-scene h1 { font-size: clamp(2rem, 1rem + 1.6vw, 2.625rem); line-height: 1.38; margin-bottom: .7em; }
+  .kn-top .kn-by { flex-wrap: wrap; gap: 14px 28px; }
+  .kn-top.top-scene .kn-open2 > p { max-width: var(--read); }
+  .kn-top.top-scene .kn-lead { margin-top: .9em; }
+}
+/* 首字放大：只在 ≥800px，而且只有兩行高（手機上中文首字放大很突兀，拿掉）。只用 ::first-letter，不動正文的字與結構。
+   開頭不是一般段落（或不是中文字）的文章，<article> 上沒有 .kn-cap，就維持原樣 */
+@media (min-width: 800px) {
+  .kn-cap .art-body > p:first-child:not(.kn-point)::first-letter,
+  .kn-cap .art-body > h2:first-child + p::first-letter,
+  .kn-cap .art-body > .kn-ans:first-child > h2:first-child + p::first-letter,
+  .kn-cap .art-body > .kn-point:first-child + p::first-letter,
+  .kn-cap .art-body > .kn-point:first-child + h2 + p::first-letter,
+  .kn-cap .art-body > .kn-point:first-child + .kn-ans > h2:first-child + p::first-letter {
+    float: left; margin: .1em .14em 0 0; padding: 0; font: 700 3em/1 var(--serif); color: var(--red);
+  }
+  /* 首字放大的那一段自己把浮動收住（下一個表格、清單不會繞到大字旁邊） */
+  .kn-cap .art-body > p:first-child:not(.kn-point),
+  .kn-cap .art-body > h2:first-child + p,
+  .kn-cap .art-body > .kn-ans:first-child > h2:first-child + p,
+  .kn-cap .art-body > .kn-point:first-child + p,
+  .kn-cap .art-body > .kn-point:first-child + h2 + p,
+  .kn-cap .art-body > .kn-point:first-child + .kn-ans > h2:first-child + p { display: flow-root; }
+}
+/* 段落標題：粗黑線改成書頁的雙細線（墨線＋古銅線） */
+.art-body h2 { position: relative; border-top: 1px solid var(--ink); padding-top: .95em; }
+.art-body h2::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 1px; background: var(--bronze); }
+.kn-ans > h2, .kn-toc + .art-body > h2:first-child { padding-top: 0; }
+.kn-ans > h2::before, .kn-toc + .art-body > h2:first-child::before { content: none; }
+.kn-ans { border-left: 0; box-shadow: inset 0 0 0 1px var(--hair-2), inset 0 0 0 4px var(--soft), inset 0 0 0 5px var(--bronze); padding: 1.3em 1.3em 1.35em; }
+.art-body .kn-ans > h2 { border-top: 0; }
+/* 文章裡的「常見問題」緊接在雙細線的段落標題下面，不再加粗線（索引頁的八題保留，和其他清單一樣是粗線開頭） */
+.art-body .kn-faq { border-top: 0; }
+/* 「下一步」：紙色的一頁（不是色塊），上面雙細線；開頭是這一章的小畫（.sec-open）。章首小畫是不透明檔，只能放在紙色上 */
+.kn-next { position: relative; max-width: 50rem; margin-inline: 0; padding: clamp(1.5rem, 3.5vw, 2.25rem) 0 0; background: none; border-top: 1px solid var(--ink); }
+.kn-next::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 1px; background: var(--bronze); }
+.kn-next-open { margin-bottom: clamp(1rem, 2.5vw, 1.5rem); align-items: center; }
+.kn-next-open .kick { margin-bottom: .4em; }
+.kn-next-open .kn-next-lead { margin-bottom: 0; }
+.kn-next-pic { width: clamp(120px, 34vw, 160px); }
+.kn-pic-kinds, .kn-pic-care { width: clamp(140px, 40vw, 190px); }
+@media (min-width: 800px) {
+  .kn-next-open { grid-template-columns: 200px 1fr; }
+  .kn-next-pic, .kn-pic-kinds, .kn-pic-care { width: 100%; }
+}
+/* 「接著看」前的月桂 */
+.kn-orn { width: auto; max-width: 50rem; margin: clamp(2rem, 5vw, 3.25rem) 0 0; padding-block: 0; }
+.kn-orn + .kn-rel { margin-top: clamp(1.25rem, 3vw, 2rem); }
+
+/* ── 索引頁：書桌場景開頭。大標、搜尋、LINE 都在左邊乾淨的紙上 ── */
+.kq-top.top-scene { padding: clamp(.25rem, 1.6vw, 1.25rem) 0 clamp(1.25rem, 3vw, 2.5rem); border-bottom: 1px solid var(--hair); }
+.kq-top .kq-by .btn { order: -1; }
+@media (min-width: 1000px) {
+  .kq-top.top-scene .w { min-height: calc(min(100vw - 2 * var(--gap), var(--maxw)) * .378); padding-block: 8px 20px; }
+  .kq-top.top-scene .scene-art { right: -5%; bottom: 0; width: 88%; }
+  .kq-top.top-scene .w > :not(.scene-art) { max-width: 42%; }
+  .kq-top .kq-say { font-size: clamp(2.75rem, 1rem + 3.3vw, 4rem); }
+  .kq-top .kq-by { flex-wrap: wrap; gap: 14px 24px; }
+  .kq-top .kq-lead { font-size: var(--fs-md); }
+}
+/* 每一組的章首小畫與章名（.sec-open）。桌機：左欄固定跟著捲、畫在章名上面 */
+.kq-all { border-top: 0; padding-top: clamp(.5rem, 2vw, 1.5rem); }
+.kq-group-h.sec-open { align-items: center; margin-bottom: .8em; }
+.kq-group-h p { margin-bottom: 0; }
+.kq-group-art { width: clamp(120px, 34vw, 170px); }
+.kq-art-kinds, .kq-art-care { width: clamp(150px, 42vw, 200px); }
+.kq-orn { padding-block: clamp(.25rem, 1.5vw, 1rem); }
+.kq-orn-g { margin-top: clamp(1.5rem, 4vw, 3rem); }
+.kq-orn-g + .kq-group { margin-top: clamp(1rem, 2.5vw, 2rem); }
+body.kq-searching .kq-orn { display: none; }
+@media (min-width: 800px) and (max-width: 999px) { .kq-group-h.sec-open, .kq-faq-h.sec-open { grid-template-columns: 200px 1fr; } .kq-group-art, .kq-art-kinds, .kq-art-care, .kq-faq-art { width: 100%; } }
+@media (min-width: 1000px) {
+  .kq-group-h.sec-open, .kq-faq-h.sec-open { display: block; margin-bottom: 0; border-top: 0; padding-top: 0; }
+  .kq-group-art { width: 208px; margin: 0 0 12px -4px; }
+  .kq-art-kinds, .kq-art-care { width: 236px; }
+  .kq-group-h p { margin-bottom: .9em; }
+  .kq-faq-art { width: 236px; margin: 0 0 14px -6px; }
+}
+.kq-faq-h.sec-open { align-items: center; }
+.kq-faq-art { width: clamp(140px, 40vw, 190px); }
+/* 找不到文章：林中迷路的小豎琴 */
+.kq-none-art { width: 132px; margin: 0 0 10px; }
+@media (min-width: 700px) { .kq-none-art { width: 168px; } }
+
+/* ════════ 第三輪（2026-12-01）════════ */
+/* 文章頁的頁邊小畫：正文欄最寬 41rem，≥1320px 時右邊到目錄欄之間有一條約 200px 的空白紙面，小畫放在那裡，
+   對齊第 2、5、8 段的標題（位置由 knowledge.js 算）。都在 .art-body 外面；較窄的螢幕與手機不顯示（圖是 lazy，也不會下載）。 */
+.kn-marg { display: none; }
+@media (min-width: 1320px) {
+  .kn-main { position: relative; }
+  .kn-marg { display: block; }
+  .kn-marg-i { position: absolute; right: 0; top: 0; width: 164px; }
+  .kn-marg-art { width: 100%; }
+}
+/* 正文結尾、「下一步」前面的一張小畫（教室門口），兩邊是古銅細線。手機上整篇文章多出來的畫就這一張 */
+.kn-fin { display: flex; align-items: center; gap: 18px; max-width: 50rem; margin: 0 0 clamp(1.75rem, 4.5vw, 2.75rem); }
+.kn-fin::before, .kn-fin::after { content: ""; flex: 1; height: 1px; background: var(--bronze); opacity: .7; }
+.kn-fin-art { flex: none; width: clamp(104px, 28vw, 128px); }
+.art-end { margin-top: clamp(1.75rem, 4.5vw, 3rem); }
+/* 「下一步」上面已經有小畫與細線，原本的雙細線拿掉，避免線疊線 */
+.kn-fin + .kn-next { border-top: 0; padding-top: 0; }
+.kn-fin + .kn-next::before { content: none; }
+
+/* 手機第一屏（<700px）：書桌場景從「上面一條畫帶」改成路徑／章名右邊的一張小畫，標題往上提；
+   平板（700–999px）與桌機不動。只改文章頁（.kn-top），索引頁（.kq-top）照舊 */
+@media (max-width: 699px) {
+  .kn-top.top-scene { padding-top: 6px; }
+  .kn-top.top-scene .kn-open { grid-template-columns: minmax(0, 1fr) 100px; column-gap: 10px; }
+  .kn-top.top-scene .kn-open > * { grid-column: 1 / -1; }
+  .kn-top.top-scene .kn-open > .crumbs { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  .kn-top.top-scene .kn-open > .kn-ch { grid-column: 1; grid-row: 2; }
+  .kn-top.top-scene .kn-open > .scene-art { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 100px; height: 80px; margin: 0;
+    -webkit-mask-image: radial-gradient(closest-side, #000 68%, #0000 100%); mask-image: radial-gradient(closest-side, #000 68%, #0000 100%); }
+  .kn-top.top-scene .kn-open > .scene-art img { width: 214px; height: auto !important; right: -4px; transform: translateY(-50%); }
+  .kn-top.top-scene .kn-open > h1 { grid-row: 3; margin-top: .15em; }
+  .kn-top.top-scene .kn-open > .kn-by { grid-row: 4; }
+}

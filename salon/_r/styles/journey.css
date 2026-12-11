@@ -1,0 +1,118 @@
+/* v5 旅程共用元件（首頁、/harps/）：構造問號熱點（.an）、大小滑桿（.sz）、三題逐題（.fs-*）。 */
+
+/* ── 構造 ── */
+.an { display: grid; gap: clamp(1rem, 3vw, 2.5rem); }
+@media (min-width: 900px) { .an { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.an-fig { position: relative; margin: 0; max-width: 520px; width: 100%; justify-self: center; }
+.an-fig img { width: 100%; height: 100%; object-fit: contain; border-radius: var(--r-img); background: var(--white); box-shadow: var(--shadow); }
+.an-pin { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.an-pin::before { content: ""; position: absolute; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); border: 2px solid #fff; box-shadow: 0 2px 8px rgba(20, 36, 51, .35); transition: transform .2s, background .2s; }
+.an-pin span { position: relative; color: #fff; font: 700 15px/1 var(--sans); }
+.an-pin .an-q { display: none; }
+.an-js .an-pin .an-n { display: none; } .an-js .an-pin .an-q { display: block; }
+.an-js .an-pin.is-open .an-q { display: none; } .an-js .an-pin.is-open .an-n { display: block; }
+.an-js .an-pin:not(.is-open)::before { background: var(--gold-tx); animation: an-pulse 2.4s ease-in-out infinite; }
+.an-pin.is-cur::before { transform: scale(1.18); background: var(--string-c) !important; }
+.an-pin:hover::before { transform: scale(1.12); }
+@keyframes an-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(110, 87, 40, .45), 0 2px 8px rgba(20, 36, 51, .35); } 50% { box-shadow: 0 0 0 8px rgba(110, 87, 40, 0), 0 2px 8px rgba(20, 36, 51, .35); } }
+@media (prefers-reduced-motion: reduce) { .an-js .an-pin:not(.is-open)::before { animation: none; } }
+.an-prog { margin: 0 0 10px; font-weight: 700; color: var(--ink); }
+.an-card { padding: 16px 18px; border-radius: var(--r-img); background: var(--white); border-left: 4px solid var(--string-c); box-shadow: var(--shadow); }
+.an-card.is-in { animation: an-in .35s ease-out; } @keyframes an-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .an-card.is-in { animation: none; } }
+.an-card p { margin: 0 0 .4em; } .an-card-t { display: flex; align-items: baseline; gap: 10px; font: 700 var(--fs-xl)/1.3 var(--serif); }
+.an-card-t b { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 16px/1 var(--sans); flex: none; }
+.an-card-v { color: var(--ink); font-weight: 700; } .an-card-v[hidden] { display: none; }
+.an-list { margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--hair-2); }
+.an-list li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--hair); }
+.an-list li > b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 14px/1 var(--sans); }
+.an-list strong { display: block; font-family: var(--serif); } .an-list em { display: block; font-style: normal; font-weight: 700; margin-top: 2px; }
+.an-js .an-list li { display: none; } .an-js .an-list li.is-open { display: grid; }
+.an-js .an-list li.is-open { color: var(--t2); }
+.an-js.an-all .an-list li { display: grid; }
+.an-more { margin: 14px 0 0; } .an-more[hidden], .an:not(.an-js) .an-more { display: none; }
+.an-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.an-pick button { min-height: 44px; min-width: 56px; padding: 0 14px; border: 1px solid var(--hair-2); border-radius: 999px; background: var(--white); font-weight: 700; }
+.an-pick button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* ── 大小 ── */
+.sz-stage { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); height: clamp(300px, 52vw, 440px); margin-top: 24px; }
+.sz-ruler { position: relative; border-right: 1px solid var(--hair-2); }
+.sz-ruler span { position: absolute; right: 0; left: 0; height: 0; border-top: 1px solid var(--hair-2); }
+.sz-ruler i { position: absolute; right: 6px; bottom: 2px; font: normal 500 .875rem/1 var(--sans); color: var(--t3); }
+.sz-ref { position: absolute; left: 44px; right: 0; height: 0; border-top: 1px dashed var(--gold-tx); pointer-events: none; }
+.sz-ref i { position: absolute; right: 0; bottom: 3px; font: normal 700 .875rem/1 var(--sans); color: var(--gold-tx); background: var(--bg); padding: 0 4px; }
+.sz-harps { position: relative; display: flex; align-items: flex-end; gap: clamp(6px, 1.4vw, 18px); margin: 0; padding: 22px 10px 0; list-style: none; height: 100%; border-bottom: 2px solid var(--ink); overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scroll-behavior: smooth; }
+.sz-harps li { flex: none; }
+.sz-harps li { position: relative; flex: 0 1 auto; height: var(--h); cursor: pointer; transition: opacity .25s, filter .25s; }
+.sz-harps img { height: 100%; width: auto; max-width: none; border-radius: 3px; }
+.sz-harps b { position: absolute; left: 50%; bottom: calc(100% + 4px); transform: translateX(-50%); font: 700 .875rem/1 var(--sans); white-space: nowrap; color: var(--t3); }
+.sz-js .sz-harps li { opacity: .28; filter: grayscale(.6); }
+.sz-js .sz-harps li.is-past { opacity: .45; }
+.sz-js .sz-harps li.is-cur { opacity: 1; filter: none; } .sz-js .sz-harps li.is-cur b { color: var(--ink); }
+@media (max-width: 699px) { .sz-harps { gap: 2px; } .sz-harps b { display: none; } .sz-js .sz-harps li.is-cur b { display: block; } }
+.sz-ctl { margin-top: 18px; }
+.sz-lab { display: block; margin-bottom: 4px; font-weight: 500; } .sz-lab b { font: 700 var(--fs-lg) var(--serif); }
+.sz-range { width: 100%; height: 44px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.sz-ticks { display: flex; justify-content: space-between; margin: 0 0 12px; padding: 0; list-style: none; font-size: .875rem; color: var(--t3); }
+.sz:not(.sz-js) .sz-range, .sz:not(.sz-js) .sz-ticks, .sz:not(.sz-js) .sz-lab { display: none; }
+.sz-facts { max-width: 40em; } .sz-facts > div { grid-template-columns: 4em 1fr; }
+@media (min-width: 1000px) { .sz-ctl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(2rem, 4vw, 4rem); align-items: start; } .sz-ctl > .note { grid-column: 1 / -1; } .sz-lab, .sz-range, .sz-ticks { grid-column: 1; } .sz-facts { grid-column: 2; grid-row: 1 / span 3; } }
+
+/* ── 三題選琴：一題一個畫面＋三條弦的進度 ── */
+.fs-prog { display: flex; gap: 14px; align-items: flex-end; height: 48px; margin: 0 0 14px; }
+.fs-str { display: block; width: 3px; border-radius: 2px; background: var(--hair-2); transition: background .3s, box-shadow .3s; }
+.fs-str:nth-child(1) { height: 48px; } .fs-str:nth-child(2) { height: 38px; } .fs-str:nth-child(3) { height: 28px; }
+.fs-str.on { background: var(--gold); } .fs-str.cur { background: var(--ink); box-shadow: 0 0 0 3px rgba(20, 36, 51, .12); }
+.fs-str { position: relative; } .fs-str::after { content: ""; position: absolute; inset: -6px -14px; }
+.fs-js fieldset[hidden] { display: none; }
+.fs-nav { display: flex; align-items: center; gap: 14px; margin-top: 12px; } .fs-nav [hidden] { display: none; } .fs-pos { margin: 0; color: var(--t3); }
+.fs-js fieldset { animation: fs-in .3s ease-out; } @keyframes fs-in { from { opacity: 0; transform: translateX(10px); } }
+@media (prefers-reduced-motion: reduce) { .fs-js fieldset { animation: none; } }
+.hp-pick:not([hidden]) { animation: fs-reveal .5s cubic-bezier(.2, .8, .2, 1); } @keyframes fs-reveal { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .hp-pick:not([hidden]) { animation: none; } }
+
+/* ── GPT 設計審查第 1 輪（12-11）：編號熱點、預設打開第一個、上一個／下一個；手機大小只看一台 ── */
+.an-pin span.an-n { display: block !important; font: 700 13px/1 var(--sans); letter-spacing: .02em; }
+.an-js .an-pin:not(.is-open)::before { background: var(--gold-tx); }
+.an-card { min-height: 12.5rem; display: flex; flex-direction: column; border-radius: var(--r); box-shadow: none; border: 1px solid var(--hair-2); border-left: 3px solid var(--string-c); }
+.an-step { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: auto 0 0 !important; padding-top: 10px; border-top: 1px solid var(--hair); color: var(--t3); }
+.an-nav { min-height: 44px; min-width: 44px; padding: 0 12px; border: 1px solid var(--hair-2); border-radius: 999px; background: var(--bg); color: var(--ink); font-weight: 700; font-size: var(--fs-sm); }
+.an-nav:hover { border-color: var(--ink); } .an-nav:disabled { opacity: .35; cursor: default; }
+.an-allb { border: 0; background: none; padding: 0; min-height: 44px; cursor: pointer; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .35em; }
+.an-fig img { border-radius: var(--r); box-shadow: none; border: 1px solid var(--hair); }
+.sz-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+.sz-step { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--t3); }
+.sz-ruler i, .sz-harps b, .sz-ticks { font-size: 1rem !important; }
+@media (min-width: 1000px) { .sz-top, .sz-range, .sz-ticks { grid-column: 1; } .sz-facts { grid-row: 1 / span 3; } }
+@media (max-width: 699px) {
+  .sz-stage { height: 300px; }
+  .sz-js .sz-harps { justify-content: center; overflow: hidden; }
+  .sz-js .sz-harps li:not(.is-cur) { display: none; }
+  .sz-js .sz-harps li.is-cur b { display: block; font-size: 1rem; }
+  .sz-ticks { display: none !important; }
+}
+/* 有 JS 時，清單只在「一次列出來」後出現（卡片已經在講目前那一個，不要重複） */
+.an-js:not(.an-all) .an-list li.is-open { display: none; }
+.an-js:not(.an-all) .an-list { border-top: 0; margin: 0; }
+
+/* ── GPT 第 2 輪：熱點選中＝墨藍白字、未選＝深古金；說明卡左線改古金；大小加金色量尺與目前高度 ── */
+.an-js .an-pin:not(.is-open)::before, .an-js .an-pin.is-open::before { background: var(--gold-tx); width: 28px; height: 28px; }
+.an-pin.is-cur::before { background: var(--ink) !important; width: 32px !important; height: 32px !important; box-shadow: 0 0 0 3px rgba(255, 255, 255, .9), 0 2px 8px rgba(20, 36, 51, .35) !important; animation: none !important; }
+.an-card { border-left: 2px solid var(--gold); }
+@media (min-width: 900px) { .an-side { align-self: center; max-width: 520px; } }
+.sz-stage { position: relative; }
+.sz-meas { position: absolute; right: 4px; bottom: 0; height: calc(160 / 170 * 100%); width: 2px; background: var(--gold); pointer-events: none; }
+.sz-meas::before, .sz-meas::after { content: ""; position: absolute; left: -5px; width: 12px; height: 2px; background: var(--gold); } .sz-meas::before { top: 0; } .sz-meas::after { bottom: 0; }
+.sz-hl { display: none; position: absolute; left: 54px; transform: translateY(-4px); font: 700 1rem/1 var(--sans); color: var(--ink); }
+.sz-js .sz-hl { display: block; }
+.sz-harps { background-image: repeating-linear-gradient(0deg, transparent 0 calc(40 / 170 * 100% - 1px), rgba(20, 36, 51, .07) calc(40 / 170 * 100% - 1px) calc(40 / 170 * 100%)); }
+@media (min-width: 700px) { .sz-js .sz-hl { display: none; } }
+@media (max-width: 699px) { .sz-js .sz-harps li.is-cur b { display: none; } .sz-ref i { right: 14px; } }
+.sz-hl { left: calc(44px + (100% - 44px) / 2); transform: translate(-50%, -8px); white-space: nowrap; }
+
+/* 程式審查第 1 輪：進度弦是真的按鈕；沒有 JS 時不出現大小的按鈕與滑桿 */
+button.fs-str { padding: 0; border: 0; cursor: pointer; }
+button.fs-str:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.sz:not(.sz-js) .sz-top, .sz:not(.sz-js) .sz-meas, .sz:not(.sz-js) .sz-hl { display: none; }
+@media (prefers-reduced-motion: reduce) { .sz-harps { scroll-behavior: auto; } .an-card.is-in, .fs-js fieldset, .hp-pick:not([hidden]) { animation: none !important; } }

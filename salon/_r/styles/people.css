@@ -1,0 +1,125 @@
+/* v4：/about/（pp-）、/contact/（rc-）、/privacy/（pol-）、/404（lost-）。只用 v4.css 的變數。 */
+
+/* 開頭：頁名（h1）是主標題（宋體大字、下面一道古銅短線），一句話在它下面當副題（/contact/） */
+.pg-name { margin: 0 0 .3em; }
+.pg-say { position: relative; margin: 0 0 .7em; padding-top: .75em; font: 500 var(--fs-xl)/1.5 var(--serif); letter-spacing: .08em; color: var(--ink); text-wrap: balance; }
+.pg-say::before { content: ""; position: absolute; left: 0; top: 0; width: 56px; height: 1px; background: var(--bronze); }
+.top .lead { max-width: 34em; }
+
+/* ── /hopeharp-preview/salon/about/ ── */
+/* 開頭＝繪本的人物頁：「about」大場景（夜空、天琴座、柱頭、豎琴）鋪在右邊，老師的肖像是嵌在畫裡的大圖版，字在左邊乾淨的紙上。
+   場景檔左邊的天空水彩用遮罩淡出，字底下是白紙；肖像圖版壓在天空水彩的邊上。 */
+.pp-hero { position: relative; overflow-x: clip; border-bottom: 0; padding-bottom: clamp(1rem, 2vw, 2rem); }
+.pp-hero-in { position: relative; display: grid; }
+.pp-hero-in > * { position: relative; z-index: 1; min-width: 0; }
+.pp-hero-art { z-index: 0; } .pp-hero-art img { width: 100%; height: auto; }
+.pp-hero h1 { margin-bottom: .45em; }
+.pp-hero .btns { margin-top: 0; }
+.pp-who { max-width: 36em; margin: 0; }
+.pp-portrait { margin: 1.75rem 0 1.5rem; }
+.pp-portrait > img:not(.art) { aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 999px) {
+  .pp-hero-art { order: -1; margin: 0 -8px 2px; } .pp-hero-art img { height: clamp(150px, 42vw, 300px); object-fit: cover; object-position: 100% 60%; }
+  .pp-portrait > img.plate-sprig { left: -10px; top: -28px; width: 78px; }
+}
+@media (max-width: 359px) { .pp-hero-art { order: 2; margin-top: 12px; } .pp-portrait { order: 3; } .pp-who { order: 4; } }
+@media (min-width: 700px) and (max-width: 999px) {
+  .pp-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 44%); column-gap: 36px; align-items: start; }
+  .pp-hero-art { grid-column: 1 / -1; } .pp-hero-t { grid-column: 1; grid-row: 2; } .pp-who { grid-column: 1; grid-row: 3; margin-top: 1.2em; }
+  .pp-portrait { grid-column: 2; grid-row: 2 / span 2; margin: 8px 0 0; transform: rotate(.5deg); }
+  .pp-hero .btns { display: grid; } .pp-hero .btns .btn { width: 100%; }
+}
+@media (min-width: 1000px) {
+  .pp-hero-in { grid-template-columns: minmax(0, 37fr) minmax(0, 31fr) minmax(0, 32fr); grid-template-rows: auto auto; column-gap: clamp(28px, 3.2vw, 48px); align-content: center; min-height: clamp(520px, 43vw, 620px); }
+  .pp-hero-art { position: absolute; right: -10%; bottom: -1%; width: 118%; max-width: none; }
+  .pp-hero-art img { -webkit-mask-image: linear-gradient(90deg, transparent 31%, #000 45%); mask-image: linear-gradient(90deg, transparent 31%, #000 45%); }
+  .pp-hero-t { grid-column: 1; grid-row: 1; align-self: end; }
+  .pp-hero h1 { font-size: clamp(2.1rem, 3.45vw, 3.1rem); white-space: nowrap; }
+  .pp-hero .btns { display: grid; gap: 10px; } .pp-hero .btns .btn { width: 100%; }
+  .pp-who { grid-column: 1; grid-row: 2; align-self: start; margin-top: 1.3em; font-size: var(--fs-md); line-height: 1.85; }
+  .pp-portrait { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; transform: rotate(-.7deg); box-shadow: 0 1px 0 var(--hair), 0 16px 30px -18px rgba(60, 40, 20, .45); }
+}
+@media (min-width: 1280px) { .pp-who { font-size: 1.25rem; line-height: 1.8; } }
+.pp-two { display: grid; gap: 28px; } .pp-two .lead { max-width: none; }
+@media (min-width: 1000px) { .pp-two { grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; } .pp-flip { grid-template-columns: 420px 1fr; align-items: start; } }
+.pp-levers > img { aspect-ratio: 16/10; object-fit: cover; object-position: 50% 30%; } @media (min-width: 1000px) { .pp-levers > img { aspect-ratio: 4/5; } }
+.pp-gap { margin-top: 20px; } .pp-two .note { margin-bottom: 14px; } .pp-two .facts + .note { margin-top: 14px; }
+.pp-roles { display: grid; gap: 28px; }
+.pp-stage > img { aspect-ratio: 4/3; object-fit: cover; object-position: 50% 25%; }
+@media (min-width: 1000px) { .pp-roles { grid-template-columns: 400px 1fr; gap: 72px; align-items: start; } .pp-stage > img { aspect-ratio: 4/5; } }
+.pp-role-list { border-top: 3px solid var(--ink); }
+.pp-role, .pp-research { padding: 20px 0; border-bottom: 1px solid var(--hair); }
+.pp-role h3, .pp-research h3 { font-size: var(--fs-lg); margin-bottom: .35em; color: var(--red); } .pp-role p { margin: 0; max-width: 40em; } .pp-role .note { margin-top: 8px; }
+.pp-research p { margin: 0 0 12px; }
+.pp-covers { gap: 20px; margin-bottom: clamp(2rem, 5vw, 3.5rem); padding-bottom: 14px; }
+.pp-covers figure { margin: 0; width: 150px; } .pp-covers img { width: 150px; height: 200px; object-fit: contain; object-position: 50% 100%; background: var(--soft); border: 1px solid var(--hair); }
+.pp-covers figcaption { margin-top: 8px; font-size: var(--fs-xs); line-height: 1.5; color: var(--t2); }
+.pp-bib .head { margin-bottom: 16px; } .pp-bib h3 { margin-bottom: .3em; } .pp-bib .note { margin: 0; max-width: 40em; }
+.pp-bib summary small { margin-left: .8em; font: 500 var(--fs-xs)/1 var(--sans); color: var(--t3); }
+.pp-pub { margin: 14px 0 4px; color: var(--ink); } .pp-bib .a ul { margin: 0; columns: 1; } .pp-bib .a li { break-inside: avoid; line-height: 1.7; padding: 3px 0; }
+@media (min-width: 800px) { .pp-bib .a { max-width: none; } .pp-bib .a ul { columns: 2; column-gap: 48px; } }
+.pp-bib-more { margin: 16px 0 0; }
+
+/* ── /hopeharp-preview/salon/contact/ ── */
+.rc-lead { margin-top: 1em !important; }
+.rc-k { margin: 0 0 4px; font-weight: 700; font-size: var(--fs-sm); color: var(--t3); letter-spacing: .06em; }
+.rc-grid { display: grid; gap: 40px; }
+.rc-line { padding: 24px 20px 20px; border: 3px solid var(--line); border-radius: var(--r); background: var(--white); }
+.rc-id { margin: 0 0 16px; font: 700 clamp(2.75rem, 1.6rem + 6vw, 5rem)/1.1 var(--sans); letter-spacing: .01em; overflow-wrap: anywhere; }
+.rc-line .note { margin: 14px 0 0; }
+.rc-tel { display: inline-flex; align-items: center; gap: 12px; min-height: 72px; margin-bottom: 12px; font: 700 clamp(2rem, 1.4rem + 3.2vw, 3.25rem)/1.1 var(--sans); letter-spacing: .01em; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: .22em; white-space: nowrap; }
+.rc-tel .ic { color: var(--red); }
+.rc-mail { display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; }
+@media (min-width: 900px) { .rc-grid { grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; } .rc-line { padding: 36px 36px 30px; } }
+.rc-b { margin-top: 24px; }
+.rc-two { display: grid; gap: 32px; } @media (min-width: 1000px) { .rc-two { grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; } .rc-top { align-items: start; } }
+.rc-gig p { max-width: 34em; }
+
+/* ── /hopeharp-preview/salon/privacy/ ── */
+.pol-toc { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); border-top: 3px solid var(--ink); }
+.pol-toc ol { list-style: none; margin: 0; padding: 0; } .pol-toc li { border-bottom: 1px solid var(--hair); }
+.pol-toc a { display: flex; align-items: center; min-height: 52px; font-weight: 700; text-decoration: none; } .pol-toc a:hover { text-decoration: underline; text-decoration-color: var(--red); }
+.pol-body h2 { font-size: var(--fs-xl); margin: 1.8em 0 .5em; padding-top: .5em; border-top: 1px solid var(--hair); scroll-margin-top: calc(var(--hd) + 16px); } .pol-body h2:first-child { margin-top: 0; }
+.pol-body h3 { font-size: var(--fs-lg); margin: 1.6em 0 .4em; }
+.pol-body ul { margin: 0 0 1em; } .pol-body li { padding: 2px 0; } .pol-body a { overflow-wrap: anywhere; }
+.pol-en { margin-top: clamp(2rem, 5vw, 3rem); border-top: 3px solid var(--ink); border-bottom: 1px solid var(--hair); }
+.pol-en summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1em; min-height: 60px; padding: 8px 0; cursor: pointer; font: 700 var(--fs-lg)/1.5 var(--serif); }
+.pol-en summary small { font: 400 var(--fs-xs)/1.5 var(--sans); color: var(--t3); } .pol-en .pol-body { padding-bottom: 20px; }
+.pol-back { margin: 24px 0 0; }
+
+/* ── 404 ── */
+.lost-top { border-bottom: 0; text-align: center; padding-top: clamp(1rem, 3vw, 2.5rem); }
+.lost-pic { width: min(56vw, 230px); margin: 0 auto 6px; }
+.lost-top h1 { max-width: none; } .lost-top .lead { max-width: 30em; margin-inline: auto; } .lost-top .btns { justify-content: center; }
+@media (min-width: 700px) { .lost-pic { width: 340px; } } @media (min-width: 700px) and (max-height: 800px) { .lost-pic { width: 240px; } } @media (min-width: 1100px) and (min-height: 860px) { .lost-pic { width: 420px; } }
+.lost-more { display: flex; flex-wrap: wrap; gap: 0 32px; margin: 20px 0 0; }
+
+/* 窄螢幕：事實表的標籤欄縮窄、內容可以斷行；按鈕在導言前面時的間距 */
+.top .btns + .lead { margin-top: 1em; }
+.facts dd { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 479px) { .facts:not(.gig-names) > div { grid-template-columns: 4.6em 1fr; gap: 0 .6em; } .gig-names > div { grid-template-columns: 6.5em 1fr; } }
+
+/* ── 第二輪：角落小圖都拿掉了；段落開頭的畫用 v4.css 的 .sec-open／.sec-pic ── */
+/* /hopeharp-preview/salon/about/「她也自己設計豎琴」：直幅的畫（柱頭與琴頸）配標題＋整段導言 */
+.pp-brand-open { align-items: center; margin-bottom: clamp(1.75rem, 4vw, 3rem); } .pp-brand-open .lead { max-width: 36em; margin: 0; }
+@media (max-width: 799px) { .pp-brand-open .sec-pic { width: 150px; } }
+@media (min-width: 800px) { .pp-brand-open { grid-template-columns: 1fr clamp(180px, 19vw, 240px); } }
+/* /hopeharp-preview/salon/contact/：共用的 .top-scene（lane 場景）。導言與副題的寬度不可以蓋過 v4.css 讓給畫的 54% */
+/* lane 這張畫的石板路往左下伸得很遠：畫往右移一點、左邊用遮罩淡出，字限寬 46%，導言才不會壓到石板路 */
+@media (min-width: 1000px) {
+  .top-scene.rc-hero .w { min-height: clamp(430px, 38vw, 540px); }
+}
+@media (min-width: 800px) { .rc-pre-open { grid-template-columns: minmax(0, 1fr); } .rc-pre-open .sec-pic { width: 190px; } }
+/* /hopeharp-preview/salon/privacy/：法律頁，安靜的開頭——窄欄，古書與羽毛筆的小畫跟標題同一列 */
+.pol-top-in { display: grid; gap: 4px 28px; } .pol-pic { width: 128px; }
+@media (min-width: 620px) { .pol-top-in { grid-template-columns: 1fr 220px; align-items: end; } .pol-pic { order: 2; width: 220px; } }
+@media (max-width: 359px), (max-height: 620px) and (max-width: 899px) { .pol-pic { width: 84px; } }
+/* 很小或很矮的手機：404 的畫縮小，第一屏才放得下按鈕 */
+@media (max-width: 359px), (max-height: 620px) and (max-width: 899px) { .lost-pic { width: 104px; margin-bottom: 0; } .lost-top { padding-top: 10px; } .lost-top .kick { margin-bottom: .3em; } }
+/* 撥鍵特寫的檔案只有 600px 寬：平板上不放大 */
+@media (max-width: 999px) { .pp-levers { max-width: 600px; } }
+
+/* 老闆：天琴座是這一頁的母題，要清楚看得到——肖像圖版往下、略小，星圖露在圖版右上方 */
+@media (min-width: 1000px) { .pp-portrait { align-self: end; max-width: 340px; margin-top: clamp(150px, 13vw, 200px); justify-self: start; } .pp-hero-in { min-height: clamp(560px, 46vw, 660px); } }
+
+@media (min-width: 1000px) { .pp-hero-in { align-content: start; } .pp-hero { padding-top: clamp(1.25rem, 3vw, 3rem); } }

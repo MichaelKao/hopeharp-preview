@@ -1,0 +1,182 @@
+/* Hope Harp v5「晨光沙龍」設計層（2026-12-11，老師 12/10 文件 §3）。最後載入，蓋過 v4.css 與各頁樣式。
+   暖象牙為主（60–70%）、深墨藍 #142433 為骨（標題、表頭、主要按鈕）、古金 #B9975B 只做細線與編號（對比 2.5:1，不當文字）。
+   黑金（深墨藍黑＋金）只給最後的「舞台／Aoyama」章節（.stage）。LINE 綠只留給 LINE 按鈕。
+   照片只用老師的真實照片；不用插畫、不用圖庫、不自己畫 SVG 圖。 */
+:root {
+  --bg: #F7F2E8; --white: #FBF8F1; --soft: #EFE7D8; --soft-2: #E4D9C5;
+  --ink: #142433; --t2: #3A4654; --t3: #56606B;
+  --red: #142433; --red-dk: #0C1824;            /* v4 的「強調色」改成墨藍（編號、目前位置、強調字） */
+  --gold: #B9975B; --gold-tx: #6E5728;          /* 金：線用 --gold；要當字用 --gold-tx（6.2:1） */
+  --bronze: var(--gold); --bronze-dk: var(--gold-tx);
+  --sage: #8FA998; --sage-bg: #E3EAE2; --sage-tx: #4F6B5A;
+  --navy-deep: #0E1822;                         /* 舞台章節的底 */
+  --hair: #DDD3C2; --hair-2: #C6B99F;
+  --on-dark: #F7F2E8; --on-dark-2: #D8CDB8; --on-dark-gold: #C9AE78;
+  --r: 6px; --r-s: 4px; --r-img: 10px;
+  --shadow: 0 1px 2px rgba(20, 36, 51, .06), 0 10px 28px -18px rgba(20, 36, 51, .35);
+}
+body { background: var(--bg); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.stage :focus-visible, .ft :focus-visible { outline-color: var(--on-dark-gold); }
+
+/* ── 按鈕：墨藍實心＝主要；線框＝次要；LINE 綠只給 LINE。圓角一致、不要手繪感 ── */
+.btn { border-radius: var(--r); border-width: 1.5px; letter-spacing: .08em; box-shadow: none; }
+.btn:hover { background: var(--red-dk); border-color: var(--red-dk); }
+.btn-o { box-shadow: none; background: transparent; border-color: var(--ink); } .btn-o:hover { background: var(--ink); color: #fff; box-shadow: none; }
+.btn-line { box-shadow: none; } .btn-line:hover { box-shadow: none; }
+.btn.added { background: var(--sage-tx); border-color: var(--sage-tx); }
+.more { text-decoration-color: var(--gold); } .more:hover { color: var(--ink); text-decoration-color: var(--ink); }
+main p a, main li a, main td a, main dd a { text-decoration-color: var(--gold); }
+.tag { border-radius: 999px; padding: .1em .75em; } .tag-r { background: var(--string-c); }
+.tag-sage { background: var(--sage-bg); color: var(--sage-tx); }
+.kick { color: var(--gold-tx); letter-spacing: .2em; font-weight: 500; }
+.kick-en { font: 500 1.0625rem/1.4 var(--num); letter-spacing: .28em; text-transform: uppercase; color: var(--gold-tx); }
+.chap { color: var(--gold-tx); }
+
+/* 細線、編號：古金 */
+.doors::before, .steps::before, .qa::before { background: var(--gold); }
+.door-n, .steps > li::before { color: var(--gold-tx); }
+.rule2 { border-top-color: var(--ink); border-bottom-color: var(--gold); }
+.orn-rule { width: min(100% - 2 * var(--gem, 2.5rem), 720px); margin: clamp(.5rem, 2vw, 1.25rem) auto; opacity: .7; }
+.cart-n { background: var(--string-c); }
+
+/* ── 照片：圓角、柔和陰影，不加濾鏡；v4 的手繪「圖版」改成照片框 ── */
+.plate, .framed, .harp-plate { border: 0; padding: 0; background: transparent; box-shadow: none; }
+.plate > img, .plate > picture img, .framed img, .band img, .photo img { filter: none; border-radius: var(--r-img); box-shadow: var(--shadow); }
+.plate figcaption, .framed figcaption, .cap { color: var(--t3); font-family: var(--sans); letter-spacing: .04em; }
+.plate figcaption::before, .framed figcaption::before, .cap::before { background: var(--gold); }
+.plate-sprig, .art, .ft-border { display: none !important; }
+.harp-plate img { filter: none; border-radius: var(--r-img); background: var(--white); box-shadow: inset 0 0 0 1px var(--hair); }
+/* v4 的「段落開頭的畫」：畫拿掉了，格線收成一欄 */
+.sec-open { grid-template-columns: minmax(0, 1fr) !important; }
+
+/* ── 內頁開頭：左邊文字、右邊老師的真實照片（手機：照片在上面一條，標題與按鈕在下面）── */
+.top { border-bottom: 0; }
+.top-scene { padding-top: clamp(1rem, 3vw, 3rem); padding-bottom: clamp(1.5rem, 3vw, 3rem); }
+.scene-art { margin: 0; }
+.scene-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 40%); border-radius: var(--r-img); box-shadow: var(--shadow); background: var(--soft); }
+picture.scene-art, .scene-art { mix-blend-mode: normal !important; }
+.scene-art img { -webkit-mask-image: none !important; mask-image: none !important; }
+@media (max-width: 999px) {
+  .top-scene .scene-art { order: -1; margin: 0 0 14px; }
+  .top-scene .scene-art img { height: clamp(150px, 38vw, 280px) !important; max-width: none; }
+}
+@media (max-width: 480px) { .top-scene .scene-art img { height: clamp(132px, 36vw, 170px) !important; } }
+@media (max-width: 359px) { .top-scene .scene-art { order: -1; margin-top: 0; } }
+@media (min-width: 1000px) {
+  .top-scene .w { grid-template-columns: minmax(0, 1fr) minmax(0, 38%); column-gap: clamp(2rem, 4vw, 4rem); min-height: 0; align-content: center; }
+  .top-scene .w > :not(.scene-art) { grid-column: 1; max-width: none !important; }
+  .top-scene .scene-art { position: relative; right: auto; bottom: auto; width: auto; grid-column: 2; grid-row: 1 / span 9; align-self: stretch; max-height: 460px; }
+  .top-scene .scene-art img { height: 100%; min-height: 340px; max-height: 460px; }
+}
+
+/* ── 頁首：不透明、捲動後加一條細影；下拉選單 ── */
+.hd { background: var(--white); box-shadow: none; border-bottom: 1px solid var(--hair); transition: box-shadow .2s; }
+.hd.is-scrolled { box-shadow: 0 6px 18px -12px rgba(20, 36, 51, .35); }
+.brand b { color: var(--ink); } .brand small { color: var(--t3); }
+.nav a::after { background: var(--gold); height: 2px; }
+.nav a[aria-current] { color: var(--ink); }
+.nav-g { position: relative; display: flex; align-items: center; }
+.nav-g > a { padding-right: .2em; } .nav-g > a::after { right: .2em; }
+.nav-x { display: grid; place-items: center; width: 32px; min-height: 48px; padding: 0; border: 0; background: none; color: var(--t3); }
+.nav-x .ic { transition: transform .2s; } .nav-x[aria-expanded="true"] .ic { transform: rotate(180deg); }
+.nav-sub { position: absolute; top: calc(100% - 4px); left: 0; z-index: 50; min-width: 15em; padding: 8px; background: var(--white); border: 1px solid var(--hair); border-radius: var(--r); box-shadow: var(--shadow); }
+.nav-sub a { display: flex; min-height: 48px; padding: 0 14px; border-radius: var(--r-s); font-size: var(--fs-sm); font-weight: 500; }
+.nav-sub a::after { display: none; } .nav-sub a:hover, .nav-sub a:focus-visible { background: var(--soft); }
+.hd-book { display: none; white-space: nowrap; }
+@media (min-width: 1100px) { .hd-book { display: inline-flex; } }
+@media (min-width: 1100px) and (max-width: 1399px) { .hd-line span { display: none; } .hd-line { padding-inline: .7em; } .nav a { padding: 0 .45em; } .nav-g > a { padding-right: .1em; } .nav-x { width: 26px; } }
+@media (min-width: 1100px) and (max-width: 1239px) { .brand small { display: none; } .hd-book { padding-inline: .8em; } }
+.drawer { background: var(--white); }
+.drawer nav a .num, .drawer nav .ic { color: var(--gold-tx); }
+.drawer-sub { display: grid; padding: 0 0 8px 2em; border-bottom: 1px solid var(--hair); }
+.drawer-sub a { min-height: 48px !important; border-bottom: 0 !important; font: 500 var(--fs-md) var(--sans) !important; grid-template-columns: 1fr !important; color: var(--t2); }
+.hd-menu { border-width: 1.5px; border-radius: var(--r); }
+
+/* ── 頁尾：深墨藍（骨），不用黑金 ── */
+.ft { background: var(--ink); }
+.ft-top::after { border-top-color: rgba(247, 242, 232, .3); border-bottom-color: var(--gold); }
+.ft h2 { color: var(--on-dark-gold); }
+.ft .btn-line { box-shadow: none; }
+
+/* ── 結尾邀請：改成淺色（深色只留給舞台章節） ── */
+.ask { background: var(--soft); color: var(--ink); }
+.ask .lead, .ask .note { color: var(--t2); } .ask .kick { color: var(--gold-tx); }
+.ask .btn-o { color: var(--ink); border-color: var(--ink); } .ask .btn-o:hover { background: var(--ink); color: #fff; }
+.ask .btn-w { color: var(--ink); border-color: var(--ink); } .ask .btn-w:hover { background: var(--ink); color: #fff; }
+.ask .facts { border-top-color: var(--ink); } .ask .facts > div { border-color: var(--hair); } .ask .facts dt { color: var(--t3); }
+.ask a:not(.btn) { color: var(--ink); }
+.dark { background: var(--ink); }
+.dark .kick { color: var(--on-dark-gold); } .dark .more { text-decoration-color: var(--on-dark-gold); }
+
+/* ── 舞台／Aoyama 章節：唯一的黑金區塊 ── */
+.stage { background: var(--navy-deep); color: var(--on-dark); }
+.stage h2, .stage h3 { color: var(--on-dark); } .stage .lead, .stage p, .stage dd { color: var(--on-dark-2); }
+.stage .kick, .stage .kick-en, .stage .chap { color: var(--on-dark-gold); }
+.stage .facts { border-top-color: var(--on-dark-gold); } .stage .facts > div { border-color: rgba(201, 174, 120, .25); } .stage .facts dt { color: var(--on-dark-gold); }
+.stage .btn { background: var(--on-dark); color: var(--ink); border-color: var(--on-dark); } .stage .btn:hover { background: #fff; border-color: #fff; }
+.stage .btn-o { background: transparent; color: var(--on-dark); border-color: var(--on-dark-gold); } .stage .btn-o:hover { background: var(--on-dark); color: var(--ink); }
+.stage .btn-line { background: var(--line); border-color: var(--line); color: #fff; }
+.stage a:not(.btn) { color: var(--on-dark); text-decoration-color: var(--on-dark-gold); }
+.stage .rule2 { border-top-color: var(--on-dark-gold); border-bottom-color: rgba(201, 174, 120, .4); }
+
+/* ── 手機：只留一條固定列。頁面自己的購買／預約列（.bar）出現時，底部快捷列收起來（正式站 12-11 P0 的做法） ── */
+.dock { background: var(--white); border-top: 1px solid var(--hair); }
+.dock a { color: var(--ink); }
+.dock a[aria-current] { box-shadow: inset 0 3px 0 var(--gold); }
+body.bar-on .dock { display: none; }
+body.bar-on .bar { bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
+.bar { background: var(--white); border-top: 1px solid var(--hair-2); box-shadow: 0 -8px 20px -16px rgba(20, 36, 51, .4); }
+@media (orientation: landscape) and (max-height: 500px) { .dock { display: none; } body { padding-bottom: 0; } .bar { bottom: 0; } }
+
+/* ── 跨頁淡化：短（0.18 秒）、尊重「減少動態」（正式站 art.css 的做法，縮短） ── */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .hd { view-transition-name: site-hd; }
+  ::view-transition-old(root) { animation: vt-out .12s ease-in both; }
+  ::view-transition-new(root) { animation: vt-in .18s ease-out both; }
+  ::view-transition-group(site-hd) { animation-duration: .18s; }
+}
+@keyframes vt-out { to { opacity: 0; } } @keyframes vt-in { from { opacity: 0; } }
+
+/* ── 等老師提供的資料：一眼看得出來是空位（不是事實）；對應報價文件第 4 節的資料清單編號 ── */
+.todo { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .35em; padding: .15em .7em; border: 1.5px dashed var(--gold-tx); border-radius: var(--r-s); background: #FFF8E6; color: var(--gold-tx); font: 500 var(--fs-sm)/1.6 var(--sans); letter-spacing: .02em; }
+.todo b { color: var(--ink); font-weight: 700; }
+.todo-box { display: grid; place-items: center; gap: 6px; min-height: 160px; padding: 18px; border: 1.5px dashed var(--gold-tx); border-radius: var(--r-img); background: repeating-linear-gradient(135deg, #FBF5E7 0 12px, #F6EEDC 12px 24px); color: var(--gold-tx); text-align: center; font-size: var(--fs-sm); }
+.todo-box b { color: var(--ink); font-size: var(--fs-md); }
+.stage .todo { background: rgba(201, 174, 120, .12); border-color: var(--on-dark-gold); color: var(--on-dark-gold); } .stage .todo b { color: var(--on-dark); }
+
+/* ── 提示（複製 LINE 訊息、預覽版不送出）── */
+.sx-toast { position: fixed; left: 50%; bottom: calc(var(--dock) + 18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 96; width: max-content; max-width: min(92vw, 520px); padding: 14px 18px; border-radius: var(--r); background: var(--ink); color: var(--on-dark); font: 500 var(--fs-md)/1.6 var(--sans); box-shadow: 0 12px 30px rgba(0, 0, 0, .25); }
+@media (min-width: 1100px) { .sx-toast { bottom: 28px; } }
+
+/* ── 章節琴弦導覽（首頁）：右側直立的六條短弦＝六章。桌機帶字；手機只有細弦點，放在右邊留白裡（不是第二條固定列、不擋字） ── */
+.chnav { position: fixed; z-index: 35; right: 0; top: 50%; transform: translateY(-50%); transition: opacity .25s; }
+.chnav[hidden] { display: block !important; opacity: 0; pointer-events: none; }
+.chnav ol { display: flex; flex-direction: column; align-items: flex-end; margin: 0; padding: 0; list-style: none; }
+.chnav a { position: relative; display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; color: var(--t3); }
+.chnav .s { display: block; width: 2px; height: 26px; border-radius: 1px; background: var(--hair-2); transition: background .3s, transform .3s; }
+.chnav a.done .s { background: var(--gold); }
+.chnav a.on .s { background: var(--ink); transform: scaleX(1.5); }
+.chnav a.on { color: var(--ink); font-weight: 700; }
+.chnav a.pluck .s { animation: pluck .5s ease-out; }
+@keyframes pluck { 0%, 100% { translate: 0; } 20% { translate: 2px; } 40% { translate: -2px; } 60% { translate: 1px; } }
+.chnav .t { font-size: 1rem; white-space: nowrap; background: var(--white); padding: 2px 8px; border-radius: var(--r-s); box-shadow: var(--shadow); opacity: 0; transform: translateX(6px); transition: opacity .2s, transform .2s; pointer-events: none; }
+@media (min-width: 1100px) { .chnav { right: 16px; } .chnav:hover .t, .chnav a:focus-visible .t, .chnav a.on .t { opacity: 1; transform: none; } .chnav a:hover .s { transform: scaleX(2); } }
+@media (max-width: 1099px) { .chnav a { width: 18px; justify-content: center; } .chnav .s { height: 20px; } .chnav .t { position: absolute; right: 22px; font-size: .875rem; } .chnav a.on.flash .t { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .chnav a.pluck .s { animation: none; } }
+[data-chapter] { scroll-margin-top: calc(var(--hd) + 12px); }
+@media (min-width: 1100px) { [data-chapter] { scroll-margin-top: calc(var(--hd) + 12px); } }
+/* 頁首放不下電話：1600 以下不顯示（電話在頁尾、抽屜、每頁的聯絡區都有） */
+@media (max-width: 1599px) { .hd-tel { display: none !important; } }
+/* 手機：第一章（首屏）不顯示章節弦，免得壓到右邊的字 */
+@media (max-width: 999px) { .chnav.at0 { opacity: 0; pointer-events: none; } .chnav { transition: opacity .25s; } }
+
+/* ── GPT 設計審查第 1 輪（12-11）：少一點容器——圓角 4px、照片不加陰影；手機不顯示章節弦；底部 LINE 白字 ── */
+:root { --r: 4px; --r-img: 4px; --shadow: 0 1px 2px rgba(20, 36, 51, .05); }
+.scene-art img, .plate > img, .framed img, .band img, .photo img { box-shadow: none; }
+@media (max-width: 1023px) { .chnav { display: none !important; } }
+.dock { padding-bottom: env(safe-area-inset-bottom); }
+.dock a { min-height: 56px; font-weight: 600; }
+.dock a.dock-line { background: #165A38; color: #fff; }
+.dock a.dock-line:hover { background: #124A2E; }

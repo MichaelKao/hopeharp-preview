@@ -1,0 +1,229 @@
+/* v4 學豎琴／師資培訓四頁（/courses/**）。只用 v4.css 的變數；class 前綴 c-。
+   骨架：開頭（h1 → 一句重點＋LINE → 導言）→ 一段一段「左標題、右內容」。內容用事實表、編號清單、日期表，沒有卡片。 */
+
+/* ── 開頭：手機上重點與按鈕排在導言前面，第一個畫面就有按鈕 ── */
+.c-sub { margin: -.2em 0 0; font: 700 var(--fs-lg)/1.5 var(--serif); letter-spacing: .04em; color: var(--red); }
+.c-top-g { display: grid; gap: 18px; margin-top: clamp(.9rem, 2vw, 1.75rem); }
+.c-key { margin: 0 0 12px; font-size: var(--fs-md); line-height: 1.6; color: var(--t2); }
+.c-key b { display: block; font: 700 var(--fs-lg)/1.45 var(--sans); color: var(--ink); }
+.c-top .c-go .btns { margin-top: 0; }
+.c-say .lead { max-width: 32em; }
+.c-warn { display: grid; grid-template-columns: auto 1fr; gap: 10px; margin: 14px 0 0; padding: 14px 16px; border: 1px solid var(--ink); border-radius: var(--r-s); background: var(--white); font-size: var(--fs-md); line-height: 1.7; max-width: 34em; }
+.c-warn .ic { color: var(--red); margin-top: 5px; }
+
+/* ── 一段：桌機左標題、右內容 ── */
+.c-row { display: grid; gap: 0; }
+.c-row .head h2 { font-size: clamp(1.75rem, 1.45rem + 1.3vw, 2.625rem); }
+.c-row .head .lead { font-size: var(--fs-md); margin-top: .5em; }
+@media (min-width: 1200px) {
+  .c-row { grid-template-columns: 19rem minmax(0, 1fr); gap: 56px; align-items: start; }
+  .c-row .head { margin-bottom: 0; position: sticky; top: calc(var(--hd) + 24px); }
+}
+@media (min-width: 1280px) { .c-row { grid-template-columns: 20rem minmax(0, 1fr); gap: 80px; } }
+.c-wide .c-row { grid-template-columns: minmax(0, 1fr); gap: 0; } .c-wide .c-row .head { position: static; margin-bottom: clamp(1.25rem, 3vw, 2.5rem); } .c-wide .head br { display: none; }
+.c-after { margin-top: 20px; } .c-body > .btns { margin-top: 20px; } .c-body > .note { max-width: 44em; }
+.c-h3 { margin: clamp(2rem, 4vw, 3rem) 0 .7em; font-size: var(--fs-lg); }
+.c-h-s { font-size: var(--fs-xl); margin-bottom: .8em; }
+.c-num { font: 600 1.625rem/1.2 var(--num); letter-spacing: .01em; font-variant-numeric: lining-nums; white-space: nowrap; }
+
+/* 事實表的變化：標籤比較寬（放名稱）、標籤下有小字 */
+.c-s .facts dd { font-size: var(--fs-md); }
+.c-s .facts dt { font-size: var(--fs-sm); padding-top: .1em; }
+.c-facts-w > div { grid-template-columns: 1fr; }
+.c-facts-w dt { color: var(--ink); font: 700 var(--fs-lg)/1.5 var(--serif); }
+.c-facts-w dt small { display: block; font: 400 var(--fs-xs)/1.5 var(--sans); color: var(--t3); }
+.c-facts-w dd { color: var(--t2); font-weight: 400; }
+.c-facts-w dt a { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+@media (min-width: 700px) { .c-facts-w > div { grid-template-columns: 11em 1fr; gap: 0 1.5em; } }
+
+/* 問題清單（學豎琴頁最上面）、選一門（總覽） */
+.c-worry { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.c-worry .door b, .c-list b { font-size: var(--fs-lg); }
+.c-worry .door-n { font-size: 1.6rem; }
+.c-band img { height: clamp(130px, 22vw, 300px); object-position: 40% 50%; }
+.c-pick { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+@media (min-width: 1000px) { .c-pick .door b { min-height: 2.7em; } .c-pick .door-m { min-height: 5.2em; } }
+.c-self { display: grid; gap: 14px; margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 18px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); color: var(--t2); line-height: 1.7; }
+.c-self b { display: block; font: 700 var(--fs-lg)/1.5 var(--serif); color: var(--ink); }
+@media (min-width: 800px) { .c-self { grid-template-columns: 1fr auto; align-items: center; gap: 32px; } }
+
+/* 編號清單（不是連結） */
+.c-list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--ink); }
+.c-list > li { display: grid; grid-template-columns: 2.6em 1fr; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+.c-list .door-n { font-size: 1.6rem; line-height: 1.3; }
+.c-list b { display: block; font-family: var(--serif); line-height: 1.5; letter-spacing: .03em; }
+.c-list b + span { display: block; color: var(--t2); }
+@media (min-width: 760px) { .c-list:not(.c-list-1) { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+
+/* 文字＋照片（照片在右、不壓字；手機照片在下面） */
+.c-split { display: grid; gap: 24px; }
+.c-split .photo img { aspect-ratio: 5 / 4; object-fit: cover; }
+.c-split .more { margin-top: 8px; }
+@media (min-width: 1000px) { .c-split { grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .c-split .photo img { aspect-ratio: 4 / 5; } }
+@media (min-width: 1280px) { .c-split { grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; } }
+
+/* 表：桌機是表，手機每一列拆成「標籤＋內容」 */
+.c-tbl table, .c-cal table { font-size: var(--fs-md); border-top: 1px solid var(--ink); }
+.c-tbl th, .c-cal th { background: none; white-space: normal; }
+.c-tbl thead th, .c-cal thead th { font: 400 var(--fs-sm)/1.5 var(--sans); color: var(--t3); padding: 10px 14px 10px 0; }
+.c-tbl td, .c-tbl tbody th { padding: 16px 20px 16px 0; }
+.c-tbl tbody th { font: 700 var(--fs-lg)/1.5 var(--serif); letter-spacing: .03em; min-width: 6.5em; }
+.c-tbl tbody th a, .c-facts-w dt a { display: inline-flex; align-items: center; min-height: 48px; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.c-tbl td small, .c-tbl th small { display: block; font: 400 var(--fs-xs)/1.6 var(--sans); color: var(--t3); }
+.c-tbl tr:last-child > td, .c-tbl tr:last-child > th, .c-cal tr:last-child > td, .c-cal tr:last-child > th { border-bottom: 1px solid var(--hair); }
+.c-sum { white-space: nowrap; }
+.c-total th, .c-total td { background: var(--soft); } .soft .c-total th, .soft .c-total td { background: var(--soft-2); }
+.c-total th { padding-left: 14px !important; }
+.c-act { text-align: right; white-space: nowrap; }
+@media (max-width: 899px) {
+  .c-tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .c-tbl table, .c-tbl tbody, .c-tbl tr, .c-tbl th, .c-tbl td { display: block; }
+  .c-tbl tr { padding: 16px 0; border-bottom: 1px solid var(--hair); }
+  .c-tbl tbody th, .c-tbl td { padding: 0; border: 0 !important; }
+  .c-tbl tbody th { margin-bottom: 6px; }
+  .c-tbl td[data-l] { display: grid; grid-template-columns: 6.5em 1fr; gap: 0 1em; padding: 5px 0; }
+  .c-tbl td[data-l]::before { content: attr(data-l); color: var(--t3); font-size: var(--fs-sm); }
+    .c-sum { white-space: normal; }
+  .c-act { text-align: left; margin-top: 10px; }
+  .c-total { padding-inline: 14px !important; } .c-total th { padding-left: 0 !important; }
+}
+@media (min-width: 900px) { .c-cmp td { padding-right: 24px; } .c-cmp tbody th { min-width: 9em; } .c-cmp td:nth-child(2) { min-width: 11em; } }
+@media (min-width: 1200px) { .c-cmp td:nth-child(3) { white-space: nowrap; } }
+
+/* 日期：大數字＋星期 */
+.c-day { display: inline-flex; flex-direction: column; line-height: 1.2; }
+.c-day b { font: 600 clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem)/1.1 var(--num); letter-spacing: .01em; font-variant-numeric: lining-nums; white-space: nowrap; }
+.c-day small { font-size: var(--fs-sm); color: var(--t2); margin-top: 2px; }
+/* 師資班日期表：一列一梯、三天三格；手機把梯次名稱放在三格上面 */
+.c-cal tbody th { text-align: left; padding: 18px 20px 18px 0; vertical-align: middle; }
+.c-cal tbody th b { display: block; font: 700 var(--fs-lg)/1.45 var(--serif); letter-spacing: .03em; }
+.c-cal tbody th span { display: block; font: 400 var(--fs-md)/1.5 var(--sans); color: var(--t3); }
+.c-cal td { padding: 18px 12px 18px 0; vertical-align: middle; }
+.c-cal-show th b, .c-cal-show .c-day b { color: var(--red); }
+.c-cal-s { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+@media (min-width: 700px) { .c-cal table { table-layout: fixed; } .c-cal thead th:first-child { width: 34%; } }
+.c-cal-x { font-size: var(--fs-md); color: var(--t2); }
+@media (max-width: 699px) {
+  .c-cal thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .c-cal table, .c-cal tbody { display: block; }
+  .c-cal tr { display: grid; grid-template-columns: repeat(3, 1fr); padding: 16px 0; border-bottom: 1px solid var(--hair); }
+  .c-cal tbody th { grid-column: 1 / -1; padding: 0 0 10px; border: 0; }
+  .c-cal td { padding: 0; border: 0 !important; }
+  .c-cal td + td { padding-left: 12px; border-left: 1px solid var(--hair) !important; }
+  .c-cal-show td { grid-column: 1 / -1; }
+}
+
+/* 三梯並排、兩門並排、兩場演出 */
+.c-three, .c-two, .c-shows { display: grid; gap: 36px; }
+.c-three h3, .c-two h3, .c-shows h3 { font-size: var(--fs-xl); margin-bottom: .6em; }
+.c-shows h3 { font-size: var(--fs-lg); }
+@media (min-width: 800px) { .c-two { grid-template-columns: 1fr 1fr; gap: 48px; } }
+@media (min-width: 1100px) { .c-three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } .c-three .facts > div { grid-template-columns: 1fr; } .c-three h3 { font-size: var(--fs-lg); } }
+.c-two article { display: flex; flex-direction: column; } .c-two .btn { margin-top: 20px; font-size: var(--fs-sm); letter-spacing: .03em; padding-inline: .5em; }
+.c-days { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 28px; margin: 0 0 16px; }
+.c-days .c-day b { color: var(--red); }
+.c-days-y { flex-basis: 100%; font-size: var(--fs-md); color: var(--t3); }
+.c-pay tbody td:last-child { white-space: nowrap; }
+@media (max-width: 899px) { .c-pay tbody td:last-child { white-space: normal; } }
+
+/* 文化大學場次 */
+.c-pccu tbody th { font-family: var(--sans); min-width: 9em; } .c-pccu tbody th small { font-size: var(--fs-md); }
+
+/* 電子書：一列一本，小封面在左 */
+.c-eb { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.c-eb a { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--hair); text-decoration: none; }
+.c-eb img { width: 84px; height: auto; border: 1px solid var(--hair); background: var(--white); }
+.c-eb b { display: block; font: 700 var(--fs-lg)/1.5 var(--serif); letter-spacing: .03em; }
+.c-eb-s { display: block; color: var(--t2); font-size: var(--fs-sm); line-height: 1.7; margin-top: 4px; }
+.c-eb-p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 8px; }
+.c-eb-p .c-num { font-family: var(--sans); }
+.c-eb-go { display: inline-flex; align-items: center; gap: .4em; font-weight: 700; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.c-eb a:hover b { text-decoration: underline; text-decoration-color: var(--red); }
+@media (min-width: 700px) { .c-eb a { grid-template-columns: 110px 1fr; gap: 24px; } .c-eb img { width: 110px; } }
+
+/* 結尾邀請 */
+.c-ask { display: grid; gap: 20px; } .c-ask .lead { margin-bottom: 0; } .c-ask .note { color: var(--on-dark-2); margin: 16px 0 0; }
+@media (min-width: 1000px) { .c-ask { grid-template-columns: 1fr auto; gap: 64px; align-items: end; } .c-ask-b .btns { justify-content: flex-end; } .c-ask .note { text-align: right; } }
+
+/* 底部行動列：日期與費用 18px；窄螢幕只留最重要的一段 */
+.c-bar small { display: block; font-size: var(--fs-md); line-height: 1.4; color: var(--t2); }
+.c-bar small i { font-style: normal; }
+@media (max-width: 699px) { .c-bar small i { display: none; } .c-bar b { font-size: var(--fs-sm); } }
+@media (max-width: 359px) { .c-bar .w { gap: 8px; } .c-bar .btn { padding-inline: .6em; letter-spacing: .02em; } .c-bar .btn .ic { display: none; } }
+
+@media (max-width: 359px) { .c-top .crumbs { margin-bottom: .2em; } .c-top-g { margin-top: .6rem; } .c-key { margin-bottom: 8px; } .c-sub { font-size: var(--fs-md); } }
+
+/* ── 童話手繪層（DESIGN-V4 第九節）。插畫只放在紙色／.soft 上，文字不壓在畫上 ── */
+/* 第二輪：開頭是大場景（共用 .top-scene）；字排成一欄，放在畫左邊的紙面上 */
+.c-top .c-key { max-width: 30em; }
+@media (max-width: 420px) { .c-top .scene-art img { height: 148px; } }
+@media (min-width: 1000px) { .c-top .c-top-g { gap: 20px; } .c-top .w { padding-bottom: 8px; } }
+/* 段落開頭的畫（.sec-open）：這幾段的標題改成滿寬，畫跟標題同一列 */
+.c-open .head { margin-bottom: 0; position: static; }
+.c-opened .c-row .sec-open { margin-bottom: clamp(1.25rem, 3vw, 2.25rem); }
+@media (min-width: 1200px) { .c-opened .c-body { max-width: 1040px; } }
+/* 月桂分隔：後面那一段的上緣收一點 */
+.c-orn { padding-block: clamp(1rem, 2.5vw, 1.75rem) 0; }
+.c-orn + .sec { padding-top: clamp(1.5rem, 3.5vw, 3rem); }
+/* 老師的照片＝圖版 */
+.c-strip { margin-block: clamp(.5rem, 2vw, 1.5rem) clamp(1rem, 3vw, 2rem); }
+.c-plate-w > img:not(.plate-sprig) { height: clamp(130px, 22vw, 300px); object-fit: cover; object-position: 40% 50%; }
+.c-plate > img:not(.plate-sprig) { aspect-ratio: 5 / 4; object-fit: cover; }
+@media (min-width: 1000px) { .c-plate > img:not(.plate-sprig) { aspect-ratio: 4 / 5; } }
+@media (max-width: 999px) { .c-split .c-plate { margin-top: 14px; } }
+/* 型號照：共用的型號圖版框（.harp-plate），照片不動 */
+.c-harp { padding: 7px; box-shadow: 0 1px 0 var(--hair), 0 14px 22px -18px rgba(60, 40, 20, .4); }
+.c-harp img { object-fit: contain; background: var(--white); }
+/* 第三輪：「您會拿到這三樣」每一樣配一張小畫——真的 27 弦照片圖版、綁緞帶的書（24 小時培訓）、飛起來的樂譜（認證卡）。
+   桌機＝三欄，三張圖站在同一條線上（像書裡並排的三張小圖版），下面是編號與說明；手機＝一樣一段，圖在上、字在下。 */
+.c-gifts > li { row-gap: 12px; padding: 22px 0; }
+.c-gift-pic { grid-column: 1 / -1; }
+.c-gift-fig { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: end; margin: 0; }
+.c-gift-fig figcaption { padding-bottom: 4px; font: 500 var(--fs-sm)/1.65 var(--serif); letter-spacing: .06em; color: #6F5334; }
+.c-gift-fig figcaption::before { content: ""; display: block; width: 28px; height: 1px; margin-bottom: 10px; background: var(--bronze); }
+.c-gift-books { width: 158px; } .c-gift-card { width: 132px; }
+@media (min-width: 900px) {
+  .c-gifts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 44px); border-top: 0; }
+  .c-gifts > li { grid-template-columns: 2.2em minmax(0, 1fr); align-content: start; row-gap: 0; padding: 0; border-bottom: 0; }
+  .c-gift-pic { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 340px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--ink); }
+  .c-gift-pic::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 1px; background: var(--bronze); }
+  .c-gift-fig { display: block; width: 188px; }
+  .c-gift-fig figcaption { padding: 10px 0 0; text-align: center; font-size: var(--fs-xs); letter-spacing: .04em; }
+  .c-gift-fig figcaption::before { display: none; }
+  .c-gift-books { width: min(100%, 226px); } .c-gift-card { width: min(92%, 196px); }
+}
+.c-eb img { border-color: var(--bronze); padding: 3px; box-sizing: border-box; }
+/* 總覽的三扇門：天使啟航一張；樂齡的畫跨在兩門樂齡課中間（兩門同一個入口）；自己學琴那一列是河邊小豎琴 */
+.c-doors .door { grid-template-columns: 76px auto 1fr auto; align-items: center; }
+.c-doors .c-door-art { width: 76px; }
+.c-doors .c-door-0 .door-n { grid-column: 2; }
+.c-self { grid-template-columns: 84px 1fr; align-items: center; } .c-self-art { width: 84px; } .c-self .btn { grid-column: 1 / -1; }
+@media (min-width: 800px) { .c-self { grid-template-columns: 110px 1fr auto; } .c-self-art { width: 110px; } .c-self .btn { grid-column: auto; } }
+@media (min-width: 1000px) {
+  .c-doors { --ah: 231px; }
+  .c-doors.cols .door { grid-template-columns: 1fr; align-items: start; position: relative; padding-top: 8px; border-left: 0 !important; }
+  .c-doors.cols a.door:hover { background: none; }
+  .c-doors .c-door-art { width: 190px; margin: 0 auto 10px; }
+  .c-doors .c-door-0 .door-n { grid-column: auto; }
+  .c-doors.cols .door + .door::before { content: ""; position: absolute; left: 0; top: calc(var(--ah) + 22px); bottom: 20px; width: 1px; background: var(--hair); }
+  .c-doors.cols .c-door-0 { padding-top: calc(var(--ah) + 18px); }
+}
+@media (max-width: 999px) { .c-doors .door { grid-template-columns: 76px 1fr auto; column-gap: 14px; } .c-doors .door-n { display: none; } .c-doors .c-door-0 > span:not(.door-n) { grid-column: 2; } }
+@media (max-width: 1299px) { .c-strip .plate > img.plate-sprig { left: -12px; } }
+/* 結尾邀請有三顆按鈕時（師資班），左邊標題不要被擠成一行兩個字 */
+@media (min-width: 1000px) { .c-ask { grid-template-columns: minmax(min(34rem, 46%), 1fr) minmax(0, auto); } .c-ask-b .btns { flex-wrap: wrap; } }
+/* 樂齡頁手機第一屏：場景收矮一點，「非醫療」聲明排在按鈕後面、導言前面（內容與框都不動，只換順序），第一個畫面就看得到 */
+@media (max-width: 999px) { .c-top-senior .c-say { display: contents; } .c-top-senior .c-go { order: 1; } .c-top-senior .c-warn { order: 2; margin-top: 0; } .c-top-senior .c-say .lead { order: 3; } }
+@media (max-width: 420px) { .c-top-senior .scene-art img { height: 112px; } .c-top-senior .c-top-g { gap: 12px; margin-top: .6rem; } .c-top-senior .c-key { margin-bottom: 8px; } }
+/* 桌機開頭：畫收小一點、往右靠，重點、按鈕、導言收窄成一欄，字只落在乾淨的紙面上 */
+.c-top .c-go .btns, .c-top .c-say .lead { max-width: none; }
+@media (min-width: 1000px) { .c-top .scene-art { width: 100%; right: -6%; } .top.c-top .w > .c-top-g { max-width: 45%; } .c-top .c-warn { max-width: none; } }
+@media (min-width: 1000px) { .c-top h1 { font-size: clamp(2.6rem, 4.3vw, 3.9rem); } .c-top-hub .scene-art { width: 100%; right: -6%; bottom: auto; top: 0; } }
+@media (max-width: 375px) { .c-top-senior .scene-art img { height: 92px; } }
+/* 總覽三扇門：重畫後的章節小畫高度不一樣，放進同一個高度的框裡，三欄的編號才會對齊 */
+@media (min-width: 1000px) { .c-doors { --ah: 252px; } .c-doors .c-door-art { height: 252px; object-fit: contain; object-position: 50% 100%; } }
+/* 900–999px 寬：場景圖檔只有 900px，不放大（共用規則在這一段會放大 3–5%） */
+@media (min-width: 900px) and (max-width: 999px) { .c-top .scene-art { width: 900px; max-width: calc(100% + 16px); justify-self: end; margin-left: 0; } }
+
+/* 總覽頁：三扇門各有自己的畫；開頭和其他頁對齊（不要多出上方空白） */
+@media (min-width: 1000px) { .c-top-hub .w { min-height: clamp(470px, 42vw, 560px); align-content: start; padding-top: 8px; } }

@@ -1,0 +1,410 @@
+/* v4 線上商店（/shop/）。小櫃台：一句話＋運費一行＋搜尋 → 黏在頁首下的分類列 → 一類一段、一件一列（細線） → 「買之前」整段攤開。
+   class 前綴 sh-；pc／pc-pic／pc-name／pc-sum／pc-price／pc-add 是給程式找的鉤子（見 src/pages/shop.mjs 開頭），不是樣式命名。 */
+
+/* ── 開頭 ── */
+.sh-top { padding: clamp(1.25rem, 3vw, 3rem) 0 clamp(1.1rem, 2.4vw, 2rem); }
+.sh-top .kick { margin-bottom: .45em; }
+.sh-top h1 { margin: 0 0 .35em; }
+.sh-top-g { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.sh-rule { margin: 0; font-size: var(--fs-sm); line-height: 1.65; color: var(--t2); }
+.sh-find { display: flex; align-items: center; min-height: 56px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--white); }
+.sh-find:focus-within { outline: 3px solid var(--red); outline-offset: 3px; }
+.sh-find > .ic { margin-left: 14px; color: var(--t3); }
+.sh-find input { flex: 1; min-width: 0; height: 52px; padding: 0 10px; border: 0; background: none; font-size: var(--fs-md); outline: none; -webkit-appearance: none; appearance: none; }
+.sh-find input::placeholder { color: var(--t3); opacity: 1; }
+.sh-find input::-webkit-search-cancel-button { display: none; }
+.sh-find-x { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border: 0; background: none; color: var(--ink); }
+.sh-top-b .btn { width: 100%; }
+/* 付款完成回來 */
+.sh-paid { margin-bottom: 20px; padding: 16px 18px; border: 2px solid var(--line); border-radius: var(--r); background: var(--white); }
+.sh-paid h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 .3em; font-size: var(--fs-xl); color: var(--line); }
+.sh-paid p { margin: 0; max-width: 46em; }
+
+/* ── 分類列：手機＝寫全字的下拉；桌機＝一排文字 ── */
+.sh-bar { position: sticky; top: var(--hd); z-index: 20; background: var(--bg); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair-2); box-shadow: inset 0 4px 0 -3px var(--bronze); }
+.sh-bar-in { display: flex; align-items: center; gap: 10px; min-height: 64px; padding-block: 6px; }
+.sh-cat { flex: 1; min-width: 0; height: 52px; padding: 0 12px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--white); font-weight: 700; font-size: var(--fs-md); }
+.sh-tabs { display: none; }
+.sh-cart { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 52px; min-height: 52px; padding: 0 14px; border: 1px solid var(--ink); border-radius: var(--r); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.sh-cart:hover { background: var(--ink); color: #fff; }
+.sh-cart b { min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--red); color: #fff; font: 700 1rem/24px var(--sans); text-align: center; }
+@media (max-width: 399px) { .sh-cart span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .sh-cart { padding: 0 10px; } }
+@media (min-width: 1000px) {
+  .sh-cat { display: none; }
+  .sh-tabs { display: flex; flex-wrap: wrap; gap: 0 4px; }
+  .sh-tabs a { position: relative; display: inline-flex; align-items: center; gap: .4em; min-height: 52px; padding: 0 14px; text-decoration: none; font-size: var(--fs-md); font-weight: 500; white-space: nowrap; }
+  .sh-tabs a:first-child { padding-left: 0; }
+  .sh-tabs small { font-size: var(--fs-xs); color: var(--t3); }
+  .sh-tabs a::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .15s; }
+  .sh-tabs a:first-child::after { left: 0; }
+  .sh-tabs a:hover::after, .sh-tabs a[aria-current]::after { transform: scaleX(1); }
+  .sh-tabs a[aria-current] { font-weight: 700; }
+  .sh-cart { margin-left: auto; }
+}
+
+/* ── 搜尋結果列、找不到 ── */
+.sh-shop { padding-bottom: var(--sec); }
+.sh-found { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 16px 0 0; padding: 10px 14px; background: var(--soft); font-weight: 700; font-size: var(--fs-md); }
+.sh-none { padding: clamp(2rem, 6vw, 4rem) 0 0; max-width: 40em; }
+.sh-none h2 { font-size: var(--fs-xl); }
+.sh-none p { color: var(--t2); }
+
+/* ── 一類一段 ── */
+.sh-sec { padding-top: clamp(2.25rem, 5vw, 4.5rem); }
+.sh-sec.sh-off, .sh-sec.sh-empty { display: none; }
+.sh-sec-h h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .4em; margin-bottom: .35em; }
+.sh-num { color: var(--red); }
+.sh-sec-h h2 small { font: 500 var(--fs-sm)/1.4 var(--sans); letter-spacing: .04em; color: var(--t3); }
+.sh-intro { max-width: 46em; color: var(--t2); }
+.sh-intro p { margin: 0 0 .45em; }
+.sh-list, .sh-terms-l { position: relative; border-top: 1px solid var(--ink); }
+.sh-list::before, .sh-terms-l::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 1px; background: var(--bronze); }
+.sh-list { margin-top: 16px; }
+
+/* ── 一件一列 ── */
+.sh-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px 16px; padding: 18px 0; border-bottom: 1px solid var(--hair); scroll-margin-top: calc(var(--hd) + 84px); }
+.sh-row.sh-out { display: none; }
+.sh-row.sh-hl { background: var(--soft); box-shadow: -8px 0 0 var(--soft), 8px 0 0 var(--soft), inset 4px 0 0 var(--red); }
+/* 商品照（第二輪放大約 25%）：紙色內襯＋古銅細線，像書裡的小圖版 */
+.sh-row .pc-pic { display: block; border: 1px solid var(--bronze); padding: 4px; box-shadow: 0 1px 0 var(--hair); width: 110px; height: 147px; background: var(--white); align-self: start; overflow: hidden; }
+.sh-row .pc-pic img { width: 100%; height: 100%; object-fit: contain; background: var(--soft); }
+@media (max-width: 359px) { .sh-row { column-gap: 12px; } }
+/* 手機：照片旁邊只放名稱；一行重點、顏色、展開區排在照片下面用整個寬度（窄欄裡擠四五行字，看起來像批發目錄） */
+@media (max-width: 899px) {
+  .sh-row .sh-txt { display: contents; }
+  .sh-row .pc-name { grid-column: 2; align-self: center; margin: 0; }
+  .sh-row .sh-txt > :not(.pc-name) { grid-column: 1 / -1; }
+  .sh-row .sh-txt > .sh-more { margin-top: -8px; }
+  .sh-row .sh-txt > .sh-col { margin-top: 0; }
+  .sh-row .pc-sum, .sh-row .sh-get, .sh-row .sh-meta, .sh-row .sh-crows, .sh-row .sh-clinks, .sh-row .sh-txt > .note { margin-block: 0; }
+}
+.sh-nopic { display: grid; place-items: center; height: 100%; padding: 6px; font-size: var(--fs-xs); color: var(--t3); text-align: center; line-height: 1.4; }
+.sh-mark { display: grid !important; place-items: center; padding: 6px; text-align: center; }
+.sh-mark { border: 1px solid var(--bronze); background: var(--white) !important; }
+.sh-mark span { font: 700 1.25rem/1.35 var(--serif); letter-spacing: .06em; color: var(--red); }
+.sh-txt { min-width: 0; }
+.sh-row .pc-name { margin: -10px 0 -4px; font-size: var(--fs-lg); line-height: 1.45; letter-spacing: .03em; text-wrap: wrap; overflow-wrap: anywhere; }
+.sh-row .pc-name a { display: block; padding: 10px 0; text-decoration: none; }
+.sh-row .pc-name a:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.sh-meta { margin: 0 0 2px; font-size: var(--fs-sm); line-height: 1.6; color: var(--t3); }
+.sh-row .pc-sum, .sh-get { margin: 0 0 4px; font-size: var(--fs-sm); line-height: 1.7; color: var(--t2); max-width: 40em; }
+.sh-row .note { margin: 4px 0 0; }
+.sh-crows { list-style: none; margin: 4px 0 0; padding: 0; color: var(--t2); }
+.sh-crows li { padding: 3px 0; font-size: var(--fs-sm); line-height: 1.6; }
+.sh-crows b { color: var(--ink); }
+.sh-clinks { margin: 6px 0 0; font-size: var(--fs-sm); line-height: 1.9; }
+/* 想要的顏色 */
+.sh-col { display: grid; gap: 4px; margin: 10px 0 0; max-width: 26em; }
+.sh-col label { font-weight: 700; font-size: var(--fs-sm); }
+.sh-col select { width: 100%; height: 52px; padding: 0 10px; border: 1px solid var(--hair-2); border-radius: var(--r); background: var(--white); font-size: var(--fs-sm); }
+/* 展開：其他照片、規格、檔案清單 */
+.sh-more { margin-top: 2px; }
+.sh-more summary { display: inline-flex; align-items: center; gap: .4em; min-height: 48px; cursor: pointer; list-style: none; font-weight: 700; font-size: var(--fs-sm); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.sh-more summary::-webkit-details-marker { display: none; }
+.sh-more summary::after { content: "＋"; color: var(--red); font-weight: 700; }
+.sh-more[open] summary::after { content: "－"; }
+.sh-more-in { padding: 4px 0 6px; }
+.sh-more-in > p { margin: 8px 0 0; }
+.sh-more-in > .sh-meta, .sh-more-in > .pc-sum, .sh-more-in > .sh-get { margin: 0 0 6px; }
+.sh-pics img { width: auto; height: 200px; background: var(--soft); }
+.sh-spec { font-size: var(--fs-sm); max-width: 36em; }
+.sh-spec > div { padding: 10px 0; grid-template-columns: 5em 1fr; }
+.sh-files-h { margin: 6px 0 0; font-weight: 700; }
+.sh-files { margin: 4px 0 0; padding-left: 1.2em; font-size: var(--fs-sm); line-height: 1.7; color: var(--t2); overflow-wrap: anywhere; }
+/* 價格與動作 */
+.sh-buy { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.sh-cost { min-width: 0; }
+.sh-row .pc-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; }
+.sh-row .pc-price .price { font-size: 1.5rem; }
+.sh-per { font-size: var(--fs-sm); color: var(--t2); }
+.sh-ship { margin: 2px 0 0; font-size: var(--fs-sm); line-height: 1.5; color: var(--t3); }
+.sh-stock { margin: 2px 0 0; font-size: var(--fs-sm); line-height: 1.5; font-weight: 700; color: var(--red); }
+.sh-buy .pc-add { flex: 1 1 11em; max-width: 100%; }
+.sh-cmore { flex: 1 1 100%; }
+@media (min-width: 900px) {
+  .sh-row { grid-template-columns: 150px minmax(0, 1fr) 290px; gap: 0 36px; padding: 28px 0; }
+  .sh-row .pc-pic { width: 150px; height: 200px; }
+  .sh-mark span { font-size: 1.5rem; }
+  .sh-buy { grid-column: 3; display: grid; align-content: start; justify-content: stretch; gap: 12px; }
+  .sh-buy .pc-add { width: 100%; }
+  .sh-row .pc-price .price { font-size: 1.75rem; }
+  .sh-cmore { margin-top: -6px; }
+}
+
+/* ── 買之前：條款整段攤開（不摺疊） ── */
+.sh-terms-l { margin: 0; }
+.sh-terms-l > div { display: grid; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid var(--hair-2); }
+.sh-terms-l dt { font: 700 var(--fs-xl)/1.35 var(--serif); letter-spacing: .04em; }
+.sh-terms-l dd { margin: 0; max-width: 44em; }
+.sh-terms-l dd > :last-child { margin-bottom: 0; }
+.sh-terms-l ul { margin: 0 0 .6em; padding-left: 1.2em; }
+.sh-terms-l li { margin: .35em 0; }
+@media (min-width: 900px) { .sh-terms-l > div { grid-template-columns: 11em minmax(0, 1fr); padding: 28px 0; } }
+
+/* ── 童話手繪層（DESIGN-V4.md 第九、十節）──
+   第二輪：開頭＝「店鋪櫃檯」大場景（ctx.scene('shop')，共用的 .top-scene）；每一類的開頭＝.sec-open 配一張小畫；
+   類與類之間是月桂。商品列、購物車、結帳裡面不放畫。
+   場景圖的實際筆觸：主體從圖寬 45–50% 起，30–45% 還有幾張飄出來的紙 ⇒ 字的欄寬讓到紙的左邊。 */
+.sh-top.top-scene { padding: clamp(.5rem, 1.6vw, 1.25rem) 0 clamp(1.1rem, 2.4vw, 2rem); }
+.sh-top.top-scene .w { grid-template-columns: minmax(0, 1fr); }
+/* 大標只在逗號後面換行（「小豎琴」不拆開）；窄螢幕字跟著寬度縮，第一句剛好一行 */
+.sh-top h1 .nw { display: inline-block; }
+@media (max-width: 999px) { .sh-top.top-scene h1 { font-size: min(var(--fs-3xl), 8.5vw); } }
+/* 手機與平板（<1000px）：場景是一條滿版的畫帶，放大裁進主體，上下淡出到紙色；圖最寬只到檔案本身的 900px */
+@media (max-width: 999px) {
+  .sh-top.top-scene .scene-art {
+    position: relative; overflow: hidden; margin: 0 calc(-1 * var(--gap)) 6px; height: clamp(150px, 42vw, 300px);
+    -webkit-mask-image: linear-gradient(#0000, #000 16%, #000 84%, #0000); mask-image: linear-gradient(#0000, #000 16%, #000 84%, #0000);
+  }
+  .sh-top.top-scene .scene-art img { position: absolute; right: -3%; top: 50%; transform: translateY(-50%); width: min(122%, 900px); max-width: none; height: auto; object-fit: fill; }
+}
+@media (max-width: 359px) { .sh-top.top-scene .scene-art { margin-top: 14px; } }
+@media (min-width: 1000px) {
+  .sh-top.top-scene .w { min-height: calc(min(100vw - 2 * var(--gap), var(--maxw)) * .378); padding-block: 8px 20px; }
+  .sh-top.top-scene .scene-art { right: -5%; bottom: 0; width: 88%; }
+  .sh-top.top-scene .w > :not(.scene-art) { max-width: 43%; }
+  .sh-top.top-scene h1 { font-size: clamp(2.2rem, .1rem + 3.35vw, 3rem); line-height: 1.3; }
+  .sh-top .sh-rule { font-size: var(--fs-md); }
+  .sh-top .sh-top-b .btn { width: auto; }
+}
+/* 分類之間的月桂：放在每一類的開頭，只有前面還有「看得到的分類」才出現（篩選、搜尋時不會留下孤單的分隔） */
+.sh-sec > .sh-orn { display: none; padding-block: 0; margin-bottom: clamp(1.5rem, 3.5vw, 2.75rem); }
+.sh-sec:not(.sh-off):not(.sh-empty) ~ .sh-sec > .sh-orn { display: flex; }
+.sh-orn .art { width: 112px; }
+/* 每一類的開頭：小畫＋標題＋一兩句說明（.sec-open）。課程那張（飛起來的樂譜）是不透明檔，這一段的底是紙色 */
+.sh-sec-h.sec-open { align-items: center; margin-bottom: 0; }
+.sh-sec-pic { width: clamp(130px, 38vw, 180px); }
+.sh-pic-course { width: clamp(104px, 30vw, 140px); }
+@media (min-width: 800px) {
+  .sh-sec-h.sec-open { grid-template-columns: clamp(180px, 19vw, 236px) 1fr; column-gap: clamp(28px, 3.5vw, 52px); }
+  .sh-sec-pic { width: 100%; }
+  .sh-pic-course { width: 82%; justify-self: center; }
+}
+/* 找不到商品：林中迷路的小豎琴（文字與按鈕照舊在下面） */
+.sh-none-art { width: 128px; margin: 0 0 10px; }
+@media (min-width: 700px) { .sh-none-art { width: 160px; } }
+
+/* ══ 第三輪（2026-12-01）══ */
+/* 豎琴這一類：照片放進共用的型號圖版框（.harp-plate：3:4、白紙邊、古銅細線，和 /hopeharp-preview/salon/harps/ 同一種），比其他類再大約 25%（110→138、150→188），
+   讓高單價的琴看起來是一系列收藏，不是價目表。其他類的尺寸不動。img 的 src／寬高都沒改（選顏色、即時同步照舊）。 */
+.sh-row.sh-harp { grid-template-columns: 138px minmax(0, 1fr); }
+.sh-row.sh-harp .pc-pic { width: 138px; height: auto; padding: 6px; overflow: visible; box-shadow: 0 1px 0 var(--hair), 0 12px 18px -16px rgba(60, 40, 20, .4); }
+.sh-row.sh-harp .pc-pic img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; background: var(--white); }
+@media (min-width: 900px) {
+  .sh-row.sh-harp { grid-template-columns: 188px minmax(0, 1fr) 290px; padding: 32px 0; }
+  .sh-row.sh-harp .pc-pic { width: 188px; padding: 8px; }
+}
+/* 每一類開頭的說明收進「品牌與購買須知」（字都還在 DOM）：手機預設收合，第一列商品早一點出現；
+   ≥800px 由頁面裡的一行 script 打開，標題那一行藏起來（沒有 JS 時標題留著，可以自己點開） */
+.sh-note { max-width: 46em; }
+.sh-note > summary { display: inline-flex; align-items: center; gap: .4em; min-height: 48px; cursor: pointer; list-style: none; font-weight: 700; font-size: var(--fs-sm); letter-spacing: .06em; color: var(--t2); text-decoration: underline; text-decoration-color: var(--bronze); text-decoration-thickness: 1px; text-underline-offset: .4em; }
+.sh-note > summary::-webkit-details-marker { display: none; }
+.sh-note > summary::after { content: "＋"; color: var(--red); font-weight: 700; }
+.sh-note[open] > summary::after { content: "－"; }
+.sh-note > .sh-intro { padding: 2px 0 4px; }
+@media (min-width: 800px) { body:not(.no-js) .sh-note > summary { display: none; } .sh-note > .sh-intro { padding: 0; } }
+@media (max-width: 799px) { .sh-sec-h h2 { margin-bottom: 0; } .sh-list { margin-top: 8px; } }
+
+/* 手機第一屏（<700px）：不再是「上面一條畫帶、下面標題」。場景縮成一張小畫放在小標右邊，大標往上提，搜尋與 LINE 按鈕跟著上來。
+   平板（700–999px）維持畫帶，桌機不動。 */
+@media (max-width: 699px) {
+  .sh-top.top-scene { padding-top: 10px; }
+  .sh-top.top-scene .w { grid-template-columns: minmax(0, 1fr) 116px; column-gap: 12px; }
+  .sh-top.top-scene .w > * { grid-column: 1 / -1; }
+  .sh-top.top-scene .w > .sh-paid { grid-row: 1; }
+  .sh-top.top-scene .w > .kick { grid-column: 1; grid-row: 2; align-self: center; margin: 0; letter-spacing: .16em; text-wrap: balance; }
+  .sh-top.top-scene .w > .scene-art { grid-column: 2; grid-row: 2; align-self: center; width: 116px; height: 88px; margin: 0;
+    -webkit-mask-image: radial-gradient(closest-side, #000 68%, #0000 100%); mask-image: radial-gradient(closest-side, #000 68%, #0000 100%); }
+  .sh-top.top-scene .scene-art img { width: 236px; height: auto !important; right: -6px; }
+  .sh-top.top-scene .w > h1 { grid-row: 3; margin-top: .15em; }
+  .sh-top.top-scene .w > .sh-top-g { grid-row: 4; }
+}
+
+/* ══ 第四輪（2026-12-03）：老師說「原本的商品介紹版面比較一目了然」══
+   舊站的優點搬進來：一排看得到好幾件（桌機 4 件、平板 3 件），每件都是「大照片 → 名稱 → 幾弦・撥鍵・重量 → 一兩句 → 價格 → 按鈕」同一個順序，
+   按鈕對齊在每一格的最下面；手機是「照片在左、名稱價格在右」，一件約 300px，一屏看得到兩件多。
+   v4 的樣子不變：象牙紙、古銅細線分格（像型錄的格線，不是陰影卡片）、圖版框、宋體名稱。 */
+.sh-list > .sh-row.sh-out { display: none; }
+.sh-list > .sh-row .pc-pic { width: 100%; height: auto; padding: 6px; overflow: hidden; }
+.sh-list > .sh-row .pc-pic img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: contain; background: var(--white); }
+.sh-list > .sh-row .sh-mark { aspect-ratio: 3 / 4; }
+.sh-list > .sh-row .sh-meta { margin: 2px 0 4px; }
+.sh-list > .sh-row .pc-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+@media (max-width: 699px) {
+  .sh-list > .sh-row, .sh-list > .sh-row.sh-harp { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); gap: 10px 14px; padding: 18px 0; }
+  .sh-list > .sh-row .pc-pic { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+  .sh-list > .sh-row .sh-txt { display: block; grid-column: 2; grid-row: 1; }
+  .sh-list > .sh-row .pc-name { margin: -10px 0 0; }
+  .sh-list > .sh-row .pc-name a { padding: 10px 0 4px; }
+  .sh-list > .sh-row .sh-txt > .sh-more { margin-top: 0; }
+  .sh-list > .sh-row .sh-buy { display: contents; }
+  .sh-list > .sh-row .sh-cost { grid-column: 2; grid-row: 2; align-self: end; }
+  .sh-list > .sh-row .pc-add { grid-column: 1 / -1; grid-row: 3; width: 100%; }
+  .sh-list > .sh-row .sh-cmore { grid-column: 1 / -1; grid-row: 4; }
+  .sh-list > .sh-row .sh-col { margin-top: 6px; }
+  .sh-list > .sh-row .sh-col select { height: 48px; }
+  .sh-list > .sh-row .sh-mark { aspect-ratio: 1; }
+}
+@media (min-width: 700px) {
+  .sh-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-left: 1px solid var(--hair); }
+  .sh-list > .sh-row, .sh-list > .sh-row.sh-harp { display: flex; flex-direction: column; gap: 12px; padding: 22px 18px 24px; border-bottom: 1px solid var(--hair); border-right: 1px solid var(--hair); }
+  .sh-list > .sh-row .sh-txt { flex: 1 1 auto; }
+  .sh-list > .sh-row .pc-name { font-size: var(--fs-lg); }
+  .sh-list > .sh-row .sh-col { max-width: none; }
+  .sh-list > .sh-row .sh-buy { display: grid; gap: 10px; align-content: end; justify-content: stretch; }
+  .sh-list > .sh-row .pc-add { width: 100%; }
+  .sh-list > .sh-row .pc-price .price { font-size: 1.5rem; }
+  .sh-list > .sh-row .sh-cmore { margin: 0; }
+  .sh-list > .sh-row .sh-spec > div { grid-template-columns: 4.5em 1fr; }
+  .sh-list > .sh-row .sh-pics img { height: 150px; }
+  /* 課程沒有照片：格子裡放一個小字標就好，不要佔半張卡 */
+  .sh-list > .sh-course .sh-mark { aspect-ratio: auto; min-height: 76px; }
+}
+@media (min-width: 1000px) {
+  .sh-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sh-list:has(> .sh-course) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* 手機再收一點：按鈕也放進右欄（舊版就是這樣），照片跨三列；介紹兩行 */
+@media (max-width: 699px) {
+  .sh-list > .sh-row .pc-pic { grid-row: 1 / span 3; }
+  .sh-list > .sh-row .pc-add { grid-column: 2; grid-row: 3; min-height: 48px; padding-inline: 10px; font-size: var(--fs-sm); }
+  .sh-list > .sh-row .pc-sum { -webkit-line-clamp: 2; }
+  .sh-list > .sh-row .sh-cost .pc-price .price { font-size: 1.35rem; }
+  .sh-list > .sh-row .sh-cmore { grid-column: 2; }
+}
+@media (max-width: 699px) { .sh-list > .sh-row, .sh-list > .sh-row.sh-harp { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); column-gap: 12px; } .sh-list > .sh-row .pc-pic { padding: 4px; } }
+/* 手機：每一類開頭的小畫縮小放在標題左邊（同一列），第一件商品早一點出現；豎琴照片撐滿整張卡的高度（舊版就是大照片） */
+@media (max-width: 699px) {
+  .sh-sec-h.sec-open { grid-template-columns: 76px minmax(0, 1fr); column-gap: 12px; }
+  .sh-sec-h .sh-sec-pic, .sh-sec-h .sh-pic-course { width: 76px; }
+  .sh-list > .sh-row.sh-harp .pc-pic { align-self: stretch; display: flex; }
+  .sh-list > .sh-row.sh-harp .pc-pic img { height: 100%; min-height: 0; aspect-ratio: auto; object-fit: cover; }
+}
+@media (max-width: 699px) { .sh-list > .sh-row.sh-harp .pc-pic img { object-fit: contain; object-position: center top; } }
+@media (max-width: 699px) { .sh-list > .sh-row.sh-harp .pc-pic { align-self: start; display: block; } .sh-list > .sh-row.sh-harp .pc-pic img { height: auto; aspect-ratio: 3 / 4; object-position: center; } }
+/* GPT 評審（12/03）：價格要更醒目（固定順序：照片 → 名稱 → 價格 → 按鈕）；手機商品早一點出現；格子有一點點暖白底 */
+.sh-list > .sh-row .pc-price .price { font-weight: 700; color: var(--ink); }
+@media (min-width: 700px) { .sh-list > .sh-row .pc-price .price { font-size: 1.65rem; } .sh-list > .sh-row { background: rgba(255, 253, 248, .55); } }
+@media (max-width: 699px) {
+  .sh-list > .sh-row .sh-cost .pc-price .price { font-size: 1.45rem; }
+  .sh-sec { padding-top: 1.6rem; }
+  .sh-list > .sh-row .sh-col label { font-size: var(--fs-xs); font-weight: 700; color: var(--t2); }
+  .sh-list > .sh-row .sh-col select { height: 46px; font-size: .9375rem; }
+}
+/* GPT 第二輪：手機上價格緊接在「名稱、幾弦・重量」後面（和照片同時看得到），介紹、顏色、完整規格排在價格後面；免運那一行加粗 */
+@media (max-width: 699px) {
+  .sh-list > .sh-row, .sh-list > .sh-row.sh-harp { row-gap: 6px; align-content: start; }
+  .sh-list > .sh-row .sh-txt { display: contents; }
+  .sh-list > .sh-row .sh-txt > *, .sh-list > .sh-row .sh-cost, .sh-list > .sh-row .pc-add { grid-column: 2; grid-row: auto; margin-block: 0; }
+  .sh-list > .sh-row .pc-pic { grid-column: 1; grid-row: 1 / span 8; }
+  .sh-list > .sh-row .pc-name { order: 1; } .sh-list > .sh-row .sh-meta { order: 2; }
+  .sh-list > .sh-row .sh-cost { order: 3; align-self: start; margin-top: 2px; }
+  .sh-list > .sh-row .sh-txt > .pc-sum, .sh-list > .sh-row .sh-txt > .sh-get, .sh-list > .sh-row .sh-txt > .sh-crows, .sh-list > .sh-row .sh-txt > .note, .sh-list > .sh-row .sh-txt > .sh-clinks { order: 4; }
+  .sh-list > .sh-row .sh-col { order: 5; } .sh-list > .sh-row .pc-add { order: 6; } .sh-list > .sh-row .sh-txt > .sh-more { order: 7; }
+  .sh-list > .sh-row .sh-cmore { order: 8; grid-column: 2; }
+  .sh-list > .sh-row .sh-col select { height: 48px; }
+}
+.sh-list > .sh-row .sh-ship { font-weight: 700; color: var(--t2); }
+@media (max-width: 699px) {
+  .sh-list > .sh-row .sh-cmore { grid-row: auto; }
+  .sh-list > .sh-course { grid-template-columns: 88px minmax(0, 1fr); }
+  .sh-list > .sh-course .sh-mark { aspect-ratio: auto; min-height: 88px; grid-row: 1 / span 2; align-self: start; }
+  .sh-list > .sh-course .sh-mark span { font-size: 1.05rem; }
+}
+.sh-col-h { font-weight: 400; color: var(--t3); }
+@media (max-width: 699px) { .sh-list > .sh-row .pc-name a { padding: 10px 0 6px; min-height: 44px; } }
+/* 真實 Chrome 1280 寬：四欄的格子裡「LINE 預約到店看琴」會斷成兩行 ⇒ 格子裡的按鈕字距收一點、左右留白小一點 */
+@media (min-width: 700px) { .sh-list > .sh-row .pc-add { padding-inline: 10px; letter-spacing: .02em; gap: 6px; white-space: nowrap; } }
+@media (min-width: 700px) and (max-width: 1199px) { .sh-list > .sh-row .pc-add { font-size: var(--fs-sm); } }
+
+/* ══ 第五輪（2026-12-03 晚）：老師的意見 ══
+   1. 每一台豎琴卡片都有同樣三行：弦數／重量／適合（.sh-key，資料缺就寫「請問老師」）
+   2. 大琴主按鈕「LINE 預約到店試琴」，下面一行寫明不提供線上結帳
+   3. 17S 的優惠截止日放大：照片角落的紅標＋價格上方一行「優惠至…・比原價省…」
+   4. 依價格排序（全部商品）、依弦數篩選（豎琴） */
+.sh-list > .sh-row.sh-xs { display: none; }
+.sh-key { margin: 4px 0 6px; display: grid; gap: 2px; font-size: var(--fs-sm); line-height: 1.5; }
+.sh-key > div { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); column-gap: 8px; }
+.sh-key dt { margin: 0; color: var(--t2); font-weight: 500; }
+.sh-key dd { margin: 0; color: var(--ink); font-weight: 700; }
+.sh-ask { font-weight: 500; color: var(--t2); }
+.pc-pic.sh-plate { position: relative; }
+.sh-ribbon { position: absolute; left: 0; top: 14px; padding: 6px 12px 6px 10px; background: var(--red); color: #fff; font: 700 var(--fs-sm)/1.3 var(--sans); letter-spacing: .04em; box-shadow: 0 2px 0 rgba(0, 0, 0, .12); }
+.sh-promo { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 10px; border: 2px solid var(--red); background: #fff6f2; }
+.sh-promo b { color: var(--red); font-size: var(--fs-md); letter-spacing: .03em; }
+.sh-promo span { font-size: var(--fs-sm); font-weight: 700; color: var(--ink); }
+.sh-promo[hidden], .sh-ribbon[hidden] { display: none; }
+.sh-sec-harp .sh-stock, .sh-harp .sh-stock { font-weight: 700; color: var(--ink); }
+.sh-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 18px; }
+.sh-tools[hidden] { display: none; }
+.sh-tools-t { font-weight: 700; color: var(--t2); font-size: var(--fs-sm); }
+.sh-chip { min-height: 48px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 999px; background: var(--white); color: var(--ink); font: 700 var(--fs-sm)/1.2 var(--sans); cursor: pointer; }
+.sh-chip small { font-weight: 500; color: var(--t2); margin-left: 2px; font-size: var(--fs-xs); }
+.sh-chip[aria-pressed="true"] { background: var(--ink); color: #fff; } .sh-chip[aria-pressed="true"] small { color: #fff; }
+.sh-chip:focus-visible, .sh-sort select:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.sh-sort { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 18px 0 0; }
+.sh-sort[hidden] { display: none; }
+.sh-sort label { font-weight: 700; }
+.sh-sort select { min-height: 48px; padding: 0 12px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--white); color: var(--ink); font: 700 var(--fs-md)/1.2 var(--sans); }
+@media (max-width: 699px) {
+  .sh-chip { padding: 0 12px; }
+  .sh-key { margin: 0; font-size: 1.0625rem; } .sh-key dt { font-size: 1rem; }
+  .sh-ribbon { top: 8px; padding: 4px 8px; font-size: .8125rem; }
+  .sh-promo { padding: 6px 8px; } .sh-promo b { font-size: 1rem; }
+}
+/* 優惠那一行已經寫了截止日 ⇒ 價格旁邊的同一個標籤不再重複（後台拿掉原價時，那一行收起來，標籤也會被即時同步拿掉） */
+.sh-cost .sh-promo:not([hidden]) + .pc-price .tag { display: none; }
+@media (max-width: 699px) {
+  .sh-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sh-tools[hidden] { display: none; }
+  .sh-tools-t { grid-column: 1 / -1; }
+  .sh-chip { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 56px; padding: 6px 8px; line-height: 1.25; text-align: center; border-radius: var(--r); }
+  .sh-chip small { margin: 2px 0 0; }
+}
+/* ChatGPT 第 1 輪（12/03 晚）：手機上價格緊接規格；優惠截止日改成價格下面一行紅字（照片上的紅標保留） */
+@media (max-width: 699px) {
+  .sh-list > .sh-row .sh-cost { display: flex; flex-direction: column; }
+  .sh-list > .sh-row .sh-cost .pc-price { order: 1; }
+  .sh-list > .sh-row .sh-cost .sh-promo { order: 2; margin: 2px 0 4px; padding: 0; border: 0; background: none; display: block; line-height: 1.5; }
+  .sh-list > .sh-row .sh-cost .sh-promo b { display: block; }
+  .sh-list > .sh-row .sh-cost .sh-promo span { color: var(--red); }
+  .sh-list > .sh-row .sh-cost .sh-ship, .sh-list > .sh-row .sh-cost .sh-stock { order: 3; }
+}
+
+/* ══ 第六輪（2026-12-06）：老師的優先清單 P0「商品卡片資訊統一」＋ P1 大琴兩個按鈕 ══
+   豎琴每張卡：照片 → 名稱 → 弦數／琴弦／重量／適合 → 介紹 → 顏色 → 完整規格 → 價格／狀態 → 按鈕。
+   桌機用 subgrid：同一排的卡片，每一列對齊（標題、規格、價格、按鈕都在同一條水平線上）；不支援 subgrid 的瀏覽器維持原本的直排。 */
+.sh-key > div { grid-template-columns: 2.6em minmax(0, 1fr); }
+.sh-ask-btn { width: 100%; background: var(--white); }
+@media (min-width: 700px) {
+  .sh-list > .sh-row .sh-ask-btn { padding-inline: 10px; gap: 6px; white-space: nowrap; }
+}
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 700px) {
+    .sh-list > .sh-row.sh-harp { display: grid; grid-row: span 9; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+    .sh-list > .sh-row.sh-harp .sh-txt, .sh-list > .sh-row.sh-harp .sh-buy { display: contents; }
+    .sh-list > .sh-row.sh-harp.sh-xs, .sh-list > .sh-row.sh-harp.sh-out, .sh-list > .sh-row.sh-harp[hidden] { display: none; } /* 篩選、搜尋收起來的卡片（上面的 display:grid 不可以蓋掉） */
+    /* 平板（700–999）原本有把文字放第 2 欄的規則；subgrid 只有一欄 ⇒ 每一格都放第 1 欄（WebKit／Chromium 768 曾經變成 0px＋188px 兩欄，字一行一個） */
+    .sh-list > .sh-row.sh-harp > *, .sh-list > .sh-row.sh-harp .sh-txt > *, .sh-list > .sh-row.sh-harp .sh-buy > * { grid-column: 1 / -1; }
+    .sh-harp > .pc-pic { grid-row: 1; }
+    .sh-harp .pc-name { grid-row: 2; margin: 12px 0 0; align-self: start; }
+    .sh-harp .sh-key { grid-row: 3; margin: 8px 0 0; align-self: start; }
+    .sh-harp .pc-sum { grid-row: 4; margin: 10px 0 0; align-self: start; }
+    .sh-harp .sh-col { grid-row: 5; margin: 10px 0 0; }
+    .sh-harp .sh-more { grid-row: 6; margin: 10px 0 0; align-self: start; }
+    .sh-harp .sh-cost { grid-row: 7; margin: 14px 0 0; align-self: start; }
+    .sh-harp .pc-add { grid-row: 8; margin: 10px 0 0; align-self: end; }
+    .sh-harp .sh-ask-btn { grid-row: 9; margin: 8px 0 0; }
+  }
+}
+@media (max-width: 699px) {
+  .sh-list > .sh-row .sh-ask-btn { order: 6; grid-column: 2; min-height: 48px; padding-inline: 10px; font-size: var(--fs-sm); }
+  .sh-key > div { grid-template-columns: 2.4em minmax(0, 1fr); }
+}
+/* 12/06：桌機也是「價格在上、優惠那一行在價格下面」⇒ 同一排的價格在同一條線上（17S 的優惠框不再把價格往下推） */
+@media (min-width: 700px) {
+  .sh-harp .sh-cost { display: flex; flex-direction: column; }
+  .sh-harp .sh-cost .pc-price { order: 1; }
+  .sh-harp .sh-cost .sh-promo { order: 2; margin: 6px 0 4px; }
+  .sh-harp .sh-cost .sh-ship, .sh-harp .sh-cost .sh-stock { order: 3; }
+}

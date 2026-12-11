@@ -1,0 +1,268 @@
+/* v4：/events/（evt-）、/performances/（gig-）、/concert/（rec-）。只用 v4.css 的變數。 */
+
+/* 開頭：頁名（h1）是主標題（宋體大字、下面一道古銅短線），一句話在它下面當副題 */
+.pg-name { margin: 0 0 .3em; }
+.pg-say { position: relative; margin: 0 0 .7em; padding-top: .75em; font: 500 var(--fs-xl)/1.5 var(--serif); letter-spacing: .08em; color: var(--ink); text-wrap: balance; }
+.pg-say::before { content: ""; position: absolute; left: 0; top: 0; width: 56px; height: 1px; background: var(--bronze); }
+.top .lead { max-width: 32em; }
+.evt-k { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+
+/* ── /hopeharp-preview/salon/events/ 最近的一個 ── */
+.evt-next { display: grid; gap: 20px; }
+.evt-next h2 { font-size: var(--fs-xl); margin-bottom: .7em; }
+.evt-next .kick { margin-bottom: .2em; }
+.evt-big { margin: 0; line-height: 1.1; } .evt-big b { display: block; font: 700 clamp(3.5rem, 2rem + 8vw, 7rem)/1 var(--serif); color: var(--red); letter-spacing: 0; }
+.evt-big span { display: block; margin-top: 8px; font-weight: 700; font-size: var(--fs-lg); }
+.evt-poster { width: 220px; margin-top: 18px; }
+.evt-next .facts { margin-bottom: 20px; }
+.evt-next-m { margin: 8px 0 0; }
+@media (min-width: 900px) { .evt-next { grid-template-columns: 300px 1fr; gap: 56px; align-items: start; } }
+
+/* 篩選：大顆、方正，目前選的那顆是實心 */
+.evt-f { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.evt-fb { display: flex; align-items: center; justify-content: center; gap: .5em; min-height: 56px; padding: 0 .8em; border: 2px solid var(--ink); border-radius: var(--r); background: transparent; font-weight: 700; font-size: var(--fs-md); }
+.evt-fb small { font-size: var(--fs-xs); font-weight: 700; color: var(--t3); }
+.evt-fb[aria-pressed=true] { background: var(--ink); color: #fff; } .evt-fb[aria-pressed=true] small { color: var(--on-dark-2); }
+@media (min-width: 700px) { .evt-f { display: flex; flex-wrap: wrap; } .evt-fb { padding: 0 1.4em; } }
+.evt-none { margin: 24px 0 0; font-size: var(--fs-lg); }
+
+/* 月份與一列一個活動：日期在左、內容在右 */
+.evt-mo { margin-top: clamp(1.75rem, 4vw, 3rem); }
+.evt-mo-h { display: flex; align-items: baseline; gap: .6em; margin: 0; padding-bottom: 10px; border-bottom: 3px solid var(--ink); font-size: var(--fs-xl); }
+.evt-mo-h span { font: 500 var(--fs-sm)/1.4 var(--sans); color: var(--t3); letter-spacing: .04em; }
+.evt-rows { list-style: none; margin: 0; padding: 0; }
+.evt-row { display: grid; grid-template-columns: 5.6rem 1fr; gap: 0 14px; padding: 20px 0; border-bottom: 1px solid var(--hair); scroll-margin-top: calc(var(--hd) + 16px); }
+.evt-d { line-height: 1.3; } .evt-d b { display: block; font: 700 clamp(2.5rem, 2rem + 2.4vw, 4rem)/1 var(--serif); color: var(--red); letter-spacing: 0; }
+.evt-d span { display: block; margin-top: 6px; font-weight: 700; font-size: var(--fs-xs); white-space: nowrap; } .evt-d small { display: block; font-size: var(--fs-xs); color: var(--t2); }
+.evt-b { min-width: 0; }
+.evt-b h3, .evt-b h4 { font-size: var(--fs-lg); line-height: 1.45; margin: 0 0 6px; }
+.evt-w { margin: 0; color: var(--t2); line-height: 1.7; } .evt-p { margin: 6px 0 0; font-weight: 700; font-size: var(--fs-lg); line-height: 1.5; } .evt-p strong { color: var(--red); }
+.evt-more { margin-top: 8px; }
+.evt-more summary { display: inline-flex; align-items: center; gap: .4em; min-height: 48px; cursor: pointer; list-style: none; font-weight: 700; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.evt-more summary::-webkit-details-marker { display: none; } .evt-more summary::after { content: "＋"; color: var(--red); font-weight: 700; } .evt-more[open] summary::after { content: "－"; }
+.evt-in { padding: 8px 0 12px; max-width: 44em; } .evt-in > p { color: var(--t2); } .evt-in .facts { margin-bottom: 8px; }
+.evt-gcal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin: 0; } .evt-gcal > span { display: inline-flex; align-items: center; gap: .4em; font-weight: 700; }
+.evt-act { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 4px 0 0; }
+.evt-past .evt-d b { font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem); color: var(--t2); }
+@media (min-width: 900px) { .evt-row { grid-template-columns: 11rem 1fr; gap: 0 32px; padding: 26px 0; } .evt-d span { font-size: var(--fs-sm); } }
+.evt-two { display: grid; gap: 24px; } @media (min-width: 1000px) { .evt-two { grid-template-columns: 1fr 1.6fr; gap: 72px; align-items: start; } }
+.evt-two .head p + p { margin-top: 12px; }
+
+/* ── /hopeharp-preview/salon/performances/ ── */
+.gig-one { display: grid; gap: 24px; }
+.gig-poster { max-width: 360px; } .plate > a { display: block; } .plate > a > img { width: 100%; }
+.gig-b { margin-top: 20px; }
+@media (min-width: 900px) { .gig-one { grid-template-columns: minmax(0, 340px) 1fr; gap: 56px; align-items: start; } }
+.gig-list, .rec-list { list-style: none; margin: 0; padding: 0; }
+.gig-crew { display: grid; gap: 32px; } .gig-crew h3 { font-size: var(--fs-lg); margin-bottom: .5em; } .gig-crew .note { margin: -4px 0 10px; }
+@media (min-width: 800px) { .gig-crew { grid-template-columns: 1fr 1fr; gap: 40px 56px; } .gig-wide { grid-column: 1 / -1; } }
+.gig-names > div { grid-template-columns: 8em 1fr; } .gig-names dt { color: var(--ink); font-size: var(--fs-md); font-weight: 700; } .gig-names dt b { font-weight: 700; } .gig-names dd { font-weight: 400; color: var(--t2); }
+.gig-harpists { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0; padding-top: 14px; border-top: 3px solid var(--ink); }
+.gig-harpists span { padding: .25em .8em; border: 1px solid var(--hair-2); border-radius: var(--r-s); background: var(--white); font-weight: 500; }
+.gig-ens { display: grid; gap: 8px; } @media (min-width: 1000px) { .gig-ens { grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: start; } }
+.gig-soc { margin: 18px 0 0; color: var(--t2); }
+.gig-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 8px 0 0; }
+.gig-people { list-style: none; margin: 8px 0 24px; padding: 0; border-top: 3px solid var(--ink); }
+.gig-people li { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--hair); line-height: 1.65; }
+.gig-people b { font: 700 var(--fs-lg)/1.4 var(--serif); } .gig-role { color: var(--red); font-weight: 700; font-size: var(--fs-sm); } .gig-inst { color: var(--t3); font-size: var(--fs-sm); }
+.gig-tell { margin: 0 0 24px; padding: 0; list-style: none; counter-reset: t; display: grid; gap: 0; border-top: 1px solid rgba(251,246,236,.3); max-width: 34em; }
+.gig-tell li { counter-increment: t; display: grid; grid-template-columns: 2.2em 1fr; padding: 12px 0; border-bottom: 1px solid rgba(251,246,236,.3); font-size: var(--fs-lg); font-weight: 700; }
+.gig-tell li::before { content: counter(t); font-family: var(--serif); color: #F0B5A6; }
+.ask .more { text-decoration-color: #F0B5A6; } .ask .gig-links { margin-top: 16px; }
+
+/* ── /hopeharp-preview/salon/concert/ ── */
+.top h1 .nw { display: inline-block; }
+.rec-orn { margin-top: clamp(2rem, 5vw, 3.5rem); width: min(100%, 720px); }
+.rec-thanks { margin-top: 8px; text-align: center; } .rec-thanks .note { margin-inline: auto; }
+.rec-say { margin: 0 0 6px; font: 700 var(--fs-xl)/1.5 var(--serif); letter-spacing: .04em; }
+
+/* 窄螢幕：事實表的標籤欄縮窄、內容可以斷行；按鈕在導言前面時的間距 */
+.top .btns + .lead { margin-top: 1em; }
+.facts dd { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 479px) { .facts:not(.gig-names) > div { grid-template-columns: 4.6em 1fr; gap: 0 .6em; } .gig-names > div { grid-template-columns: 6.5em 1fr; } }
+.rec-part + .rec-part { margin-top: clamp(2.5rem, 6vw, 4rem); }
+
+/* ══ 第二輪（2026-12-01）：繪本開頭＋節目冊排版。角落小圖（.top-pic／.sb-art）全部拿掉了。 ══ */
+/* /hopeharp-preview/salon/events/：共用的 .top-scene（stage 場景）。導言的寬度不可以蓋過 v4.css 讓給畫的 54% */
+/* stage 這張畫左下角有一排椅子與燈籠，伸到畫面的四成：畫往右移一點，字限寬 46%，才不會壓到椅子 */
+@media (min-width: 1000px) {
+  .top-scene.evt-hero .w { min-height: clamp(430px, 38vw, 540px); }
+}
+.evt-year-open { align-items: center; }
+@media (max-width: 799px) { .evt-year-open .sec-pic { width: 132px; } }
+@media (min-width: 800px) { .evt-year-open { grid-template-columns: clamp(150px, 15vw, 200px) 1fr; } }
+.evt-faq-pic { width: clamp(150px, 40vw, 230px); margin: 0 0 10px; }
+
+/* /hopeharp-preview/salon/performances/ 開頭：字在左邊的紙上；右邊是「童話劇場」的畫＋真的舞台照片圖版（圖版壓在畫的邊上） */
+.gig-hero { border-bottom: 0; overflow-x: clip; }
+.gig-hero-in { display: grid; }
+.gig-hero-v { display: contents; }
+.gig-hero-art { order: -1; width: min(50vw, 210px); margin: 0 0 0 auto; }
+.gig-hero-plate { margin: 1.75rem 0 .5rem; }
+.gig-hero-plate > img:not(.art) { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 12%; }
+@media (max-width: 999px) { .gig-hero-plate > img.plate-sprig { left: -10px; top: -28px; width: 78px; } .gig-hero-t { margin-top: -34px; } .gig-hero-t .crumbs { max-width: calc(100% - min(50vw, 210px)); } }
+@media (max-width: 359px), (max-height: 620px) and (max-width: 999px) { .gig-hero-art { order: 2; margin: 14px auto 0; } .gig-hero-t { margin-top: 0; } .gig-hero-t .crumbs { max-width: none; } .gig-hero-plate { order: 3; } }
+@media (min-width: 700px) and (max-width: 999px) { .gig-hero-art { width: 250px; } .gig-hero-t { margin-top: -150px; max-width: calc(100% - 280px); } .gig-hero-t .crumbs { max-width: none; } .gig-hero-plate { max-width: 560px; } }
+@media (min-width: 1000px) {
+  .gig-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 50%); column-gap: clamp(32px, 4vw, 64px); align-items: center; min-height: clamp(480px, 40vw, 580px); }
+  .gig-hero-v { display: block; position: relative; padding: 8px 0 22px; }
+  .gig-hero-art { position: absolute; left: 0; bottom: 0; width: min(58%, 440px); margin: 0; z-index: 0; }
+  .gig-hero-plate { position: relative; z-index: 1; width: 55%; margin: 0 2% 0 auto; transform: rotate(.7deg); box-shadow: 0 1px 0 var(--hair), 0 16px 30px -18px rgba(60, 40, 20, .45); }
+  .gig-hero-plate > img:not(.art) { aspect-ratio: 4 / 5; object-position: 50% 50%; }
+  .gig-hero-plate > img.plate-sprig { left: auto; right: -30px; top: -30px; transform: scaleX(-1) rotate(-22deg); }
+}
+
+/* /hopeharp-preview/salon/concert/ 開頭＝節目冊的封面：月下海岸的畫（檔案 440px，不放大）＋海報圖版疊在右下角；字在旁邊的紙上 */
+.rec-hero { border-bottom: 0; overflow-x: clip; }
+.rec-hero-in { display: grid; }
+.rec-cover { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; margin: 0 0 14px; }
+.rec-cover-art { grid-column: 1 / 9; grid-row: 1; align-self: start; width: min(100%, 440px); }
+.rec-cover-poster { grid-column: 8 / 13; grid-row: 1 / span 2; z-index: 1; width: min(100%, 250px); justify-self: end; margin-top: 16%; transform: rotate(1deg); box-shadow: 0 1px 0 var(--hair), 0 16px 30px -18px rgba(60, 40, 20, .45); }
+.rec-cover-poster figcaption { font-size: var(--fs-xs); padding: 6px 0 8px; letter-spacing: .04em; gap: .5em; } .rec-cover-poster figcaption::before { display: none; }
+.rec-cover-more { grid-column: 1 / 8; grid-row: 2; justify-self: start; }
+.rec-cover-poster > img.plate-sprig { left: auto; right: -18px; top: -26px; width: 80px; transform: scaleX(-1) rotate(-22deg); }
+@media (max-width: 699px) { .rec-cover { max-width: 400px; } .rec-cover-poster { padding: 6px 6px 0; } .rec-cover-poster > img.plate-sprig { width: 62px; right: -8px; top: -20px; } }
+@media (max-width: 359px), (max-height: 700px) and (max-width: 999px) { .rec-cover { order: 5; margin-top: 18px; } }
+@media (min-width: 700px) and (max-width: 999px) { .rec-cover { max-width: 520px; } }
+@media (min-width: 1000px) {
+  .rec-hero-in { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); column-gap: clamp(36px, 4.5vw, 72px); align-items: center; }
+  .rec-hero-in > .crumbs { grid-column: 1 / -1; }
+  .rec-cover { margin: 0; max-width: 560px; }
+  .rec-cover-poster > img.plate-sprig { right: -30px; top: -30px; width: 104px; }
+  .rec-hero h1 { font-size: clamp(2.2rem, 3.5vw, 3.25rem); }
+}
+.rec-when { display: grid; gap: 28px; } .rec-when h2 { font-size: var(--fs-xl); margin-bottom: .7em; }
+.rec-stage > img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; }
+@media (min-width: 900px) { .rec-when { grid-template-columns: minmax(0, 1fr) minmax(0, 42%); gap: 64px; align-items: center; } .rec-stage > img { aspect-ratio: 4 / 3; } }
+.rec-crew-open { align-items: center; } @media (max-width: 799px) { .rec-crew-open .sec-pic { width: 132px; } } @media (min-width: 800px) { .rec-crew-open { grid-template-columns: 1fr clamp(150px, 15vw, 200px); } }
+
+/* ── 節目冊排版（/performances/ 與 /hopeharp-preview/salon/concert/ 的曲目）──
+   一欄、置中、像印出來的節目單：部的標題置中（雙線）、篇名是兩邊帶細線的小標、
+   每一首＝典雅的數字（Cormorant，lining）＋曲名（宋體、大）＋點線＋演出者（黑體、小、古銅深色）＋樂器＋曲目說明。 */
+.prog { max-width: 880px; margin-inline: auto; }
+.gig-parts.prog { display: grid; gap: clamp(2.5rem, 6vw, 4rem); grid-template-columns: minmax(0, 1fr); }
+.prog .gig-part, .prog .rec-part { position: relative; padding-top: clamp(1.4rem, 3vw, 2rem); }
+.prog .gig-part::before, .prog .rec-part::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--bronze); }
+.prog h3 { text-align: center; font-size: var(--fs-xl); letter-spacing: .12em; margin: 0 0 .3em; }
+.prog .gig-intro, .prog .rec-sub { text-align: center; text-wrap: balance; max-width: 32em; margin: 0 auto; color: var(--t2); font-size: var(--fs-sm); line-height: 1.8; }
+.prog .gig-part h4 { display: flex; align-items: center; gap: 1em; margin: clamp(1.6rem, 4vw, 2.4rem) 0 0; padding: 0; border: 0; font: 500 var(--fs-sm)/1.5 var(--serif); letter-spacing: .32em; color: #6F5334; }
+.prog .gig-part h4::before, .prog .gig-part h4::after { content: ""; flex: 1; height: 1px; background: var(--bronze); opacity: .75; }
+.prog .gig-list, .prog .rec-list { border-top: 0; margin-top: 6px; }
+.prog .rec-list { margin-top: clamp(1rem, 2.5vw, 1.5rem); border-top: 1px solid var(--hair-2); }
+.prog li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 2px 10px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--hair); line-height: 1.6; }
+.prog li:last-child { border-bottom: 0; }
+.prog li::before { content: attr(value); grid-column: 1; grid-row: 1 / span 3; align-self: start; font: 600 1.75rem/1.25 var(--num); font-variant-numeric: lining-nums; letter-spacing: 0; color: var(--red); }
+.prog li b, .prog .rec-t b { font: 700 clamp(1.3rem, 1.2rem + .5vw, 1.5rem)/1.45 var(--serif); letter-spacing: .05em; color: var(--ink); }
+.prog .gig-list b, .prog .gig-list span { grid-column: 2; }
+.prog .rec-t span { grid-column: 1; }
+.prog .gig-list span, .prog .rec-t span { font: 500 var(--fs-sm)/1.65 var(--sans); letter-spacing: .04em; color: #6F5334; }
+.prog .rec-t { grid-column: 2; display: grid; gap: 1px 0; line-height: 1.6; }
+.prog .rec-t small { font: 400 var(--fs-sm)/1.6 var(--sans); color: var(--t3); letter-spacing: .03em; }
+.prog .rec-list p { grid-column: 2; margin: 8px 0 0; max-width: 36em; color: var(--t2); font-size: var(--fs-sm); line-height: 1.85; }
+@media (min-width: 700px) {
+  .prog li { grid-template-columns: 3.25rem minmax(0, 1fr); padding: 16px 0; }
+  .prog li::before { font-size: 2rem; line-height: 1.15; }
+  /* 曲名 ……… 演出者：同一列，中間是點線 */
+  .prog .gig-list li { grid-template-columns: 3.25rem fit-content(58%) minmax(1.5rem, 1fr) fit-content(50%); gap: 2px 12px; }
+  .prog .gig-list li::after, .prog .rec-t::after { content: ""; align-self: end; height: 0; margin-bottom: .62em; border-bottom: 1px dotted var(--hair-2); }
+  .prog .gig-list li::after { grid-column: 3; grid-row: 1; }
+  .prog .gig-list b { grid-column: 2; grid-row: 1; } .prog .gig-list span { grid-column: 4; grid-row: 1; text-align: right; }
+  .prog .rec-t { grid-template-columns: fit-content(60%) minmax(1.5rem, 1fr) fit-content(46%); gap: 1px 12px; align-items: baseline; }
+  .prog .rec-t b { grid-column: 1; grid-row: 1; } .prog .rec-t::after { grid-column: 2; grid-row: 1; } .prog .rec-t span { grid-column: 3; grid-row: 1; text-align: right; }
+  .prog .rec-t small { grid-column: 1 / -1; grid-row: 2; }
+  .prog .rec-list p { margin-top: 10px; }
+}
+/* 360 寬的手機：封面與小標收一點，LINE 按鈕才留在第一屏 */
+@media (min-width: 360px) and (max-width: 379px) { .rec-cover { max-width: 236px; margin-bottom: 4px; } .rec-hero .kick { letter-spacing: .06em; margin-bottom: .4em; } }
+/* 已結束的列（手機）：「2026 年・週日」比日期欄寬，會碰到右邊的標題 → 讓它斷行 */
+@media (max-width: 899px) { .evt-past .evt-d span { white-space: normal; } }
+
+/* 第三輪：月份分隔＝舊年曆的頁眉。粗黑線改成墨線＋古銅細線，右邊一枝很淡的月桂（透明底的 laurel-t，純裝飾；單雙月左右相反）。
+   月桂在 h3 裡面，篩選把整個月份藏起來時跟著一起藏。 */
+.evt-mo-h { position: relative; align-items: flex-end; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+.evt-mo-h::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--bronze); }
+.evt-mo-h b { letter-spacing: .08em; }
+.evt-mo-h span { padding-bottom: .35em; }
+.evt-mo-orn { margin: 0 0 -6px auto; width: 84px; opacity: .85; }
+.evt-mo:nth-of-type(even) .evt-mo-orn { transform: scaleX(-1); }
+@media (min-width: 900px) { .evt-mo-orn { width: 104px; margin-bottom: -8px; } }
+
+.evt-big b { padding-bottom: .14em; } .evt-big span { margin-top: 2px; }
+@media (max-width: 999px) and (max-height: 760px) { .rec-cover { order: 5; margin-top: 18px; } }
+/* /hopeharp-preview/salon/concert-2026-11-29/ 演出錄影（cv-）：一首一張「圖版」——縮圖在古銅細框裡，下面是編號、曲名、演出者、老師的介紹。 */
+.cv-list { list-style: none; margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; padding: 0; display: grid; gap: clamp(2.25rem, 6vw, 3.25rem); }
+.cv { display: grid; gap: 14px; align-content: start; }
+.cv-v { padding: 8px; border: 1px solid var(--bronze); background: var(--white); box-shadow: 0 1px 0 var(--hair), 0 14px 26px -20px rgba(60, 40, 20, .5); }
+.cv-v .yt:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.cv-t { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 12px; align-items: baseline; }
+.cv-t > * { grid-column: 2; }
+.cv-n { grid-column: 1; grid-row: 1 / span 2; margin: 0; font: 600 2rem/1.1 var(--num); font-variant-numeric: lining-nums; color: var(--red); }
+.cv h3 { margin: 0; font: 700 clamp(1.3rem, 1.2rem + .5vw, 1.5rem)/1.45 var(--serif); letter-spacing: .05em; color: var(--ink); }
+.cv-who { margin: 2px 0 0; font: 500 var(--fs-sm)/1.65 var(--sans); letter-spacing: .04em; color: var(--bronze-dk); }
+.cv-d { margin: 10px 0 0; max-width: 34em; color: var(--t2); font-size: var(--fs-md); line-height: 1.85; }
+.cv-yt { margin: 8px 0 0; font-size: var(--fs-sm); }
+.cv-yt a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--bronze-dk); text-underline-offset: 3px; }
+.cv-note { max-width: 36em; }
+.cv-hero h1 { font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3rem); line-height: 1.35; }
+.soft .cv-v { background: var(--bg); }
+@media (min-width: 900px) {
+  .cv-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(36px, 4vw, 64px); row-gap: clamp(2.75rem, 5vw, 4rem); }
+  .cv-t { grid-template-columns: 3.5rem minmax(0, 1fr); } .cv-n { font-size: 2.4rem; }
+}
+@media (min-width: 1300px) { .cv-list { column-gap: 72px; } }
+.cv-none { aspect-ratio: 16/9; display: grid; place-content: center; gap: 6px; text-align: center; padding: 16px; background: var(--soft); border: 1px dashed var(--bronze); }
+.cv-none p { margin: 0; font: 700 var(--fs-md)/1.5 var(--serif); color: var(--t2); }
+.cv-v .yt { background: var(--soft); }
+/* 12/03 老師的最終版：標題照她寫的、下面一行小字寫幾段錄影；最後的感謝四行 */
+.cv-h1 .cv-h1-sub { display: block; margin-top: .35em; font: 700 var(--fs-lg)/1.5 var(--sans); letter-spacing: .04em; color: var(--red); }
+.cv-thanks { max-width: 40em; margin-inline: auto; }
+.cv-thanks .rec-say { font: 500 var(--fs-lg)/1.9 var(--serif); letter-spacing: .03em; text-wrap: pretty; }
+.cv-thanks .btns { justify-content: center; margin-top: 20px; }
+
+/* ══ 第五輪（2026-12-03 晚）：錄影頁，老師的意見 ══
+   縮圖正中間一個大播放鈕＋右下角片長；「第一部／第二部」寫進標題本身（第幾首到第幾首）；曲目一覽；
+   第一部先顯示 4 首＋「展開其餘」；第 18 首下面「想聽下一場？用 LINE 問老師」。 */
+.cv-v .yt { overflow: hidden; }
+.cv-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .94); color: var(--red); box-shadow: 0 4px 18px rgba(0, 0, 0, .35); transition: transform .15s ease; }
+.cv-play .ic { margin-left: 4px; }
+.cv-v .yt:hover .cv-play, .cv-v .yt:focus-visible .cv-play { transform: scale(1.08); }
+.cv-dur { position: absolute; right: 10px; bottom: 12px; padding: 3px 8px; border-radius: 4px; background: rgba(20, 17, 14, .82); color: #fff; font: 700 var(--fs-sm)/1.3 var(--sans); font-variant-numeric: tabular-nums; }
+.cv-part h2 { margin-top: 0; }
+.cv-part-n { display: flex; align-items: baseline; gap: 12px; margin-bottom: .3em; font: 700 var(--fs-md)/1.3 var(--sans); letter-spacing: .12em; color: var(--red); }
+.cv-part-n::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--bronze); align-self: center; }
+.cv-part-n small { font-size: var(--fs-sm); font-weight: 700; letter-spacing: .04em; color: var(--bronze-dk); }
+.cv-index { margin: 0 0 clamp(1.75rem, 4vw, 2.5rem); border: 1px solid var(--bronze); background: var(--white); }
+.cv-index summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-height: 56px; padding: 14px 18px; cursor: pointer; font: 700 var(--fs-lg)/1.35 var(--serif); }
+.cv-index summary span { font: 500 var(--fs-sm)/1.4 var(--sans); color: var(--t2); }
+.cv-index-g { display: grid; gap: 8px 32px; padding: 0 18px 16px; }
+.cv-index-h { margin: 6px 0 4px; font-weight: 700; color: var(--red); font-size: var(--fs-sm); letter-spacing: .06em; }
+.cv-index ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.cv-index li a { display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 4px 0; border-bottom: 1px dotted var(--hair); text-decoration: none; color: var(--ink); }
+.cv-index li a b { flex: none; width: 2em; font: 600 1.1rem/1 var(--num); font-variant-numeric: lining-nums tabular-nums; color: var(--bronze-dk); }
+.cv-index li a:hover { color: var(--red); }
+@media (min-width: 800px) { .cv-index-g { grid-template-columns: 2fr 1fr; } .cv-index-g > div:first-child ol { grid-template-columns: 1fr 1fr; column-gap: 24px; } }
+.cv-list > .cv[hidden] { display: none; }
+.cv-unfold { margin: clamp(1.5rem, 4vw, 2.25rem) 0 0; text-align: center; }
+.cv-unfold[hidden] { display: none; }
+.cv-unfold .btn { min-width: min(100%, 360px); justify-content: center; }
+.cv-next { margin: clamp(2.25rem, 6vw, 3.5rem) auto 0; max-width: 46rem; padding: clamp(1.25rem, 4vw, 2rem); border: 2px solid var(--line, #06c755); background: var(--white); text-align: center; }
+.cv-next h2 { margin: 0 0 .4em; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); }
+.cv-next p { margin: 0 0 16px; color: var(--t2); }
+.cv-next .btns { justify-content: center; }
+.cv h3[tabindex="-1"]:focus { outline: 3px solid var(--red); outline-offset: 4px; }
+@media (max-width: 699px) { .cv-play { width: 60px; height: 60px; margin: -30px 0 0 -30px; } }
+.cv-index summary { list-style: none; position: relative; padding-right: 56px; }
+.cv-index summary::-webkit-details-marker { display: none; }
+.cv-index summary::after { content: ""; position: absolute; right: 22px; top: 50%; width: 12px; height: 12px; margin-top: -9px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); transition: transform .15s ease; }
+.cv-index[open] summary::after { transform: rotate(-135deg); margin-top: -3px; }
+
+/* 12/06（老師的優先清單 P1）：第一部、第二部的標題＝收合按鈕（recap.js 加上去；沒有 JavaScript 時是一般標題） */
+.cv-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; width: 100%; margin: 0; padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.cv-acc:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+.cv-acc-s { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 999px; background: var(--white); font: 700 var(--fs-sm)/1 var(--sans); letter-spacing: .04em; }
+.cv-acc-s::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.cv-acc[aria-expanded="true"] .cv-acc-s::after { transform: translateY(2px) rotate(-135deg); }
+.cv-acc:hover .cv-acc-s { background: var(--ink); color: #fff; }
+.cv-panel[hidden] { display: none; }
+.cv-unfold .btn.is-open svg { transform: rotate(180deg); }
+.cv-acc .cv-part-n { flex: 1 1 100%; margin-bottom: 0; }

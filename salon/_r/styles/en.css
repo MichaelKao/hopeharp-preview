@@ -1,0 +1,161 @@
+/* v4 English page (/hopeharp-preview/salon/en/). Same language as the Chinese pages (warm white, ink, vermilion accents, hairlines, numbered doors,
+   fact tables) with Latin typography: a Latin display serif for h1/h2, tighter tracking. Prefix: en- */
+.en-root { letter-spacing: .005em; }
+.en-root h1, .en-root h2 { font-family: "Cormorant Garamond", "Noto Serif TC", Georgia, serif; font-weight: 600; letter-spacing: 0; line-height: 1.08; }
+.en-root h2 { font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3.75rem); }
+.en-root h3 { letter-spacing: .005em; line-height: 1.3; }
+.en-root .kick { letter-spacing: .06em; }
+.en-root .btn { letter-spacing: .02em; }
+.en-root .lead { max-width: 36em; }
+.en-root .door b, .en-root .qa summary { letter-spacing: 0; }
+.en-root .facts > div { grid-template-columns: 8.5em 1fr; }
+.en-zh { font-weight: 400; color: var(--t3); }
+
+/* 1. First screen */
+.en-top { padding-top: clamp(1.25rem, 3.2vw, 3.25rem); }
+.en-top .strings { height: 28px; margin-bottom: .7rem; }
+.en-top h1 { margin: 0; max-width: 15em; font-size: clamp(2.5rem, 1.2rem + 6vw, 6.25rem); line-height: 1.02; }
+.en-top h1 em { font-style: italic; font-weight: 500; color: var(--red); }
+.en-sub { display: grid; gap: 14px; margin-top: clamp(.9rem, 1.8vw, 1.75rem); }
+.en-say { margin: 0; font-size: var(--fs-lg); line-height: 1.6; color: var(--t2); max-width: 30em; }
+.en-say b { color: var(--ink); }
+.en-cta { display: grid; gap: 12px; }
+.en-cta .host img { width: 48px; height: 48px; }
+@media (min-width: 700px) { .en-cta { display: flex; align-items: center; gap: 24px; } .en-cta .host img { width: 64px; height: 64px; } }
+@media (min-width: 1000px) { .en-sub { grid-template-columns: 1fr auto; align-items: end; gap: 40px; } }
+.en-band { margin-top: clamp(1rem, 2.4vw, 2.25rem); }
+.en-band img { height: clamp(96px, 26vw, 110px); object-position: 30% 50%; }
+@media (min-width: 700px) { .en-band img { height: clamp(180px, 15vw, 230px); object-position: 50% 45%; } }
+.en-doors { border-top: 0; }
+.en-doors .door-n { font: 600 2.6rem/1 var(--num); }
+.en-doors .door b { font-size: clamp(1.3rem, 1.15rem + .6vw, 1.6rem); line-height: 1.25; }
+@media (min-width: 1000px) { .en-doors .door b { min-height: 2.5em; } .en-doors .door-m { min-height: 6.4em; } .en-doors .door-n { font-size: 3rem; } }
+
+/* 2. Hear it first */
+.en-vgrid { display: grid; gap: 24px; }
+.en-vmain { margin: 0; } .en-vmain figcaption { margin-top: 10px; font: 700 var(--fs-lg)/1.4 var(--serif); }
+.en-vlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.en-vlist li { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center; } .en-vlist p { margin: 0; font-size: var(--fs-sm); line-height: 1.5; }
+.en-yt-s .yt-b { left: 6px; bottom: 6px; min-height: 44px; padding: 0 12px 0 8px; font-size: 1rem; }
+.en-vmore { margin: 18px 0 0; }
+@media (min-width: 1000px) { .en-vgrid { grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; } .en-vlist li { grid-template-columns: 190px 1fr; } }
+
+/* 3. The models: one table; on phones each row becomes a block */
+.en-tbl th[scope=row] { white-space: normal; background: none; font-weight: 400; min-width: 15em; display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; }
+.en-tbl th img { width: 64px; height: 84px; object-fit: cover; border-radius: var(--r-s); background: var(--soft); }
+.en-tbl th b { display: block; font: 700 var(--fs-lg)/1.3 var(--serif); color: var(--red); }
+.en-tbl td { font-size: var(--fs-sm); vertical-align: middle; }
+.en-tbl td small { display: block; margin-top: 2px; font-size: var(--fs-xs); color: var(--t3); }
+.en-price { white-space: nowrap; } .en-price .price { display: block; font-size: 1.35rem; } .en-price .price-was { display: block; }
+.en-act { white-space: nowrap; text-align: right; } .en-act .btn + .btn { margin-left: 8px; }
+@media (max-width: 999px) {
+  .en-tbl { border: 0; background: none; overflow: visible; } .en-tbl table, .en-tbl tbody, .en-tbl tr, .en-tbl td { display: block; } .en-tbl thead { display: none; }
+  .en-tbl tr { padding: 16px 0; border-bottom: 1px solid var(--hair); } .en-tbl tbody { border-top: 1px solid var(--ink); } .en-tbl th, .en-tbl td { padding: 0; border: 0; }
+  .en-tbl th[scope=row] { min-width: 0; } .en-tbl td { margin-top: 8px; padding-left: 76px; white-space: normal; }
+  .en-tbl .en-act { text-align: left; display: flex; flex-wrap: wrap; gap: 8px; } .en-act .btn + .btn { margin-left: 0; }
+}
+.en-tnote { margin: 18px 0 0; } .en-tmore { margin: 4px 0 0; }
+
+/* 4. Lessons · 8. Contact: two columns on wide screens */
+.en-two { display: grid; gap: 32px; }
+.en-gap { margin-top: 24px; }
+.en-lphoto img { aspect-ratio: 16/10; object-fit: cover; }
+@media (min-width: 900px) { .en-two { grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: start; } .en-lphoto img { aspect-ratio: 1; } }
+
+/* 5. Two programmes */
+.en-train { display: grid; gap: 44px; }
+.en-train h3 { margin-bottom: .5em; } .en-train article > p { color: var(--t2); } .en-train .facts { margin-bottom: 16px; }
+.en-fine { font-size: var(--fs-sm); line-height: 1.7; } .en-fine b { color: var(--ink); }
+.en-train .btns { margin: 18px 0 4px; }
+@media (min-width: 900px) { .en-train { grid-template-columns: 1fr 1fr; gap: 64px; } }
+
+/* 6. The teacher: photo to the edge, text beside it (the photo carries no text) */
+.en-teacher { display: grid; } .en-teacher .band img { width: 100%; height: clamp(320px, 80vw, 520px); object-fit: cover; object-position: 50% 22%; }
+.en-teacher-t { padding: clamp(1.75rem, 5vw, 4.5rem) var(--gap); } .en-teacher-t .facts { margin: 18px 0 14px; }
+.en-teacher-t h2 span { font-family: var(--serif); font-size: .6em; font-weight: 700; color: var(--t2); white-space: nowrap; }
+.en-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; }
+@media (min-width: 1000px) { .en-teacher { grid-template-columns: 1fr 1fr; align-items: stretch; } .en-teacher .band img { height: 100%; min-height: 640px; } .en-teacher-t { align-self: center; max-width: 640px; } }
+
+/* 7. Questions */
+.en-faq { display: grid; gap: 24px; }
+.en-faq .qa summary { font-size: var(--fs-lg); line-height: 1.4; }
+@media (min-width: 1000px) { .en-faq { grid-template-columns: 1fr 1.6fr; gap: 72px; align-items: start; } }
+
+/* 8. Contact (dark) */
+.en-contact .facts { border-top-color: var(--on-dark); } .en-contact .facts > div { border-color: rgba(251, 246, 236, .25); } .en-contact .facts dt { color: var(--on-dark-2); }
+.en-contact .facts a { display: inline-flex; align-items: center; min-height: 48px; text-decoration-color: #F0B5A6; text-decoration-thickness: 2px; overflow-wrap: anywhere; }
+.en-contact .facts > div { align-items: center; padding: 6px 0; }
+.en-zhsite { margin: 16px 0 0; font-size: var(--fs-sm); color: var(--on-dark-2); line-height: 1.9; } .en-zhsite a { color: var(--on-dark); }
+
+@media (max-width: 420px) { .en-top h1 { font-size: 2.15rem; } .en-top .strings { display: none; } .en-say { font-size: var(--fs-md); } }
+@media (max-width: 699px) { .en-cta .btn { order: -1; } }
+@media (max-width: 420px) { .en-top .kick { letter-spacing: .02em; margin-bottom: .4em; } .en-say { line-height: 1.5; } .en-cta .btn { padding-inline: .5em; letter-spacing: 0; font-size: var(--fs-md); } }
+
+/* ── Storybook layer (DESIGN-V4.md §9). Art is atmosphere: never under text, never inside the dark block. ──
+   First screen, same manner as the home hero: on wide screens the frontispiece sits behind the title area, anchored right
+   (its left 40% is blank paper, so the words stay on clean paper); on phones the whole painting sits small above the title. */
+.en-top { padding-top: 0; }
+.en-hero { position: relative; display: grid; }
+.en-hero-art img { width: 100%; }
+.en-hero-t { position: relative; }
+.en-hero-t .kick { margin-top: .4rem; }
+.en-hero .en-sub { margin-top: .9rem; }
+.en-hero .en-plate { margin: 1.5rem 0 1.25rem; }
+.en-hero .en-plate > picture img { height: 150px; object-fit: cover; object-position: 30% 50%; }
+@media (max-width: 999px) { .en-hero-art { margin: 4px -8px 0; } }
+@media (min-width: 1000px) {
+  .en-hero { padding-top: clamp(1.75rem, 3vw, 3rem); padding-bottom: 8px; grid-template-columns: minmax(0, 1fr); }
+  .en-hero-art { position: absolute; right: -4%; top: 8px; width: 112%; max-width: none; z-index: 0; }
+  .en-hero-t { z-index: 1; max-width: 52%; }
+  .en-top .en-hero-t h1 { max-width: none; font-size: clamp(2.6rem, .5rem + 3.5vw, 3.9rem); line-height: 1.06; }
+  .en-hero .en-sub { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .en-hero .en-say { max-width: 25em; }
+  .en-hero .en-cta { flex-direction: row-reverse; justify-content: flex-end; }
+  .en-hero .en-plate { position: relative; z-index: 1; width: 27%; margin: 34px 0 0 14px; transform: rotate(-.6deg); }
+  .en-hero .en-plate > picture img { height: auto; aspect-ratio: 16 / 10; object-position: 50% 45%; }
+  .en-top > .w + .w { margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+}
+/* The four doors: a small painting each, chapter line instead of the big numeral */
+.en-doors-h { display: flex; align-items: center; gap: 1em; margin: clamp(1.5rem, 3vw, 2.5rem) 0 .4rem; font: 500 italic var(--fs-xl)/1.3 "Cormorant Garamond", Georgia, serif; letter-spacing: .04em; color: var(--red); }
+.en-doors-h::before, .en-doors-h::after { content: ""; flex: 1; height: 1px; background: var(--bronze); } .en-doors-h span { flex: none; }
+/* 320px phones: the line of italics must fit inside the column (it was clipped by .en-top) */
+@media (max-width: 359px) { .en-doors-h { gap: .5em; font-size: 1.25rem; letter-spacing: .01em; } .en-doors-h span { flex: 0 1 auto; text-align: center; } }
+.en-doors { margin-top: 4px; } .en-doors::before { display: none; }
+.en-doors .door-n { display: none; }
+.en-door-ch { display: block; margin-bottom: 2px; font: 500 var(--fs-xs)/1.5 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #6F5334; }
+.en-doors .door { grid-template-columns: 92px 1fr auto; column-gap: 12px; align-items: center; }
+.en-door-art { width: 92px; height: auto; }
+@media (min-width: 1000px) {
+  .en-doors.cols .door { grid-template-columns: 1fr; align-items: start; padding-top: 8px; padding-bottom: 30px; }
+  .en-doors.cols a.door:hover { background: none; }
+  /* the four redrawn chapter paintings have different proportions: same-height box, standing on one baseline, so the four titles line up */
+  .en-doors.cols .en-door-art { width: auto; max-width: 100%; height: 250px; object-fit: contain; object-position: 50% 100%; margin: 0 auto 14px; transition: transform .35s ease; }
+  .en-doors.cols a.door:hover .en-door-art { transform: translateY(-4px); }
+  .en-doors.cols .door + .door { border-left-color: var(--hair); }
+}
+/* Section openings (round 2, shared .sec-open): a painting on the heading row instead of a small corner picture */
+.en-open { align-items: center; }
+.en-open h2 { margin-bottom: .2em; } .en-open .lead { margin: 0; }
+.en-pic-theatre { width: clamp(130px, 36vw, 170px); } .en-pic-sizes, .en-pic-book { width: clamp(150px, 42vw, 200px); }
+@media (min-width: 800px) { .en-open { grid-template-columns: clamp(190px, 19vw, 240px) 1fr; column-gap: clamp(28px, 3.5vw, 52px); } .en-pic-theatre, .en-pic-sizes, .en-pic-book { width: 100%; } }
+@media (min-width: 1000px) { .en-faq-open { display: block; margin-bottom: 0; } .en-faq-open .en-pic-book { width: 230px; margin: 0 0 14px -6px; } }
+/* Hear it first: now on paper (the one dark block is the closing contact section) */
+.en-listen { border-top: 0; padding-top: clamp(1rem, 3vw, 2.5rem); }
+.en-vmain .yt { outline: 1px solid var(--bronze); outline-offset: 9px; margin: 10px; width: calc(100% - 20px); }
+.en-vmain figcaption { margin-top: 20px; font-weight: 500; letter-spacing: .01em; }
+.en-vlist li { padding-bottom: 16px; border-bottom: 1px solid var(--hair); } .en-vlist li:last-child { border-bottom: 0; }
+/* Lesson photo as a plate */
+.en-lphoto.plate img { aspect-ratio: 16 / 10; object-fit: cover; }
+@media (min-width: 900px) { .en-lphoto.plate img { aspect-ratio: 1; } }
+/* The teacher: Lyra star chart above the name */
+.en-lyra { width: 150px; margin: 0 0 6px -6px; } @media (min-width: 1000px) { .en-lyra { width: 210px; } }
+.en-top { overflow: hidden; }
+/* Very small phones (320px): the painting moves below the button so the LINE button stays on the first screen */
+@media (max-width: 359px) { .en-hero-art { order: 2; margin-top: 1.25rem; } .en-hero .en-plate { order: 3; } }
+@media (min-width: 1000px) { .en-hero .en-cta .btn { white-space: nowrap; flex: none; } }
+/* 1000–1279px: the river in the painting runs closer to the words, so the teacher line goes under the button (nothing sits on the art) */
+@media (min-width: 1000px) and (max-width: 1279px) { .en-hero-t { max-width: 46%; } .en-hero .en-cta { flex-direction: column-reverse; align-items: flex-start; gap: 14px; } }
+@media (min-width: 1000px) and (max-width: 1279px) { .en-hero-art { top: 72px; } }
+@media (min-width: 1000px) and (max-width: 1279px) { .en-hero .en-cta { flex-direction: column; } }
+@media (min-width: 1000px) and (max-width: 1099px) { .en-hero-art { top: 116px; } }
+@media (min-width: 360px) and (max-width: 480px) and (max-height: 720px) { .en-hero-art img { height: 118px; object-fit: cover; object-position: 100% 40%; } }

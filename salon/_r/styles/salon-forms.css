@@ -1,0 +1,54 @@
+/* v5 預約表、租琴、結帳示意（/booking/、/rental/、/checkout-preview/） */
+.sx-h2s { font-size: var(--fs-xl); margin-bottom: .6em; } .sx-h3s { font-size: var(--fs-lg); margin-bottom: .5em; }
+.bk-preview { margin: 0 0 18px; padding: 12px 14px; border-radius: var(--r); background: #FFF8E6; border: 1px dashed var(--gold); line-height: 1.7; }
+.bk-g, .co-g { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+@media (min-width: 1000px) { .bk-g, .co-g { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; } .bk-done { grid-column: 1; grid-row: 1; } }
+.bk, .bk-done { padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--r-img); background: var(--white); border: 1px solid var(--hair-2); box-shadow: var(--shadow); }
+.bk-done:focus { outline: none; }
+.bk-f { margin: 0 0 18px; padding: 0; border: 0; } .bk-f legend { margin-bottom: 8px; font: 700 var(--fs-lg)/1.4 var(--serif); }
+.bk-opts { display: grid; gap: 8px; } @media (min-width: 600px) { .bk-opts { grid-template-columns: 1fr 1fr; } }
+.bk-opts label { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--hair-2); border-radius: var(--r); background: var(--bg); cursor: pointer; line-height: 1.45; }
+.bk-opts label:has(input:checked) { border-color: var(--ink); background: #fff; box-shadow: inset 0 0 0 1px var(--ink); }
+.bk-opts input { width: 20px; height: 20px; accent-color: var(--ink); flex: none; }
+.bk-row { margin: 0 0 16px; } .bk-row[hidden] { display: none; }
+.bk-l { display: block; margin: 0 0 6px; font-weight: 700; } .bk-l em { margin-left: 6px; font-style: normal; font-size: var(--fs-xs); color: var(--string-c); font-weight: 500; }
+.bk input:not([type="radio"]), .bk select, .bk textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hair-2); border-radius: var(--r); background: #fff; font: inherit; color: var(--ink); }
+.bk textarea { min-height: 96px; resize: vertical; }
+.bk input:focus-visible, .bk select:focus-visible, .bk textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.bk [aria-invalid="true"] { border-color: var(--string-c) !important; box-shadow: 0 0 0 1px var(--string-c); }
+.bk-two { display: grid; gap: 0 16px; } @media (min-width: 700px) { .bk-two { grid-template-columns: 1fr 1fr; } }
+.bk-pad { display: block; width: 100%; max-width: 600px; height: auto; aspect-ratio: 600 / 180; border: 1px dashed var(--gold-tx); border-radius: var(--r); background: #fff; touch-action: none; }
+.bk-sign-b { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 8px 0 0; }
+.bk-err { margin: 0 0 12px; padding: 10px 12px; border-radius: var(--r); background: #FBEDEA; color: #8A2B22; font-weight: 700; }
+.bk-go { width: 100%; }
+.bk-sum { margin: 14px 0 18px; padding: 14px 16px; border-radius: var(--r); background: var(--bg); border: 1px solid var(--hair-2); white-space: pre-wrap; font: 500 var(--fs-md)/1.8 var(--sans); }
+.bk-side { display: grid; gap: 12px; align-content: start; }
+.bk-side figure { margin: 0 0 6px; } .bk-side img { width: 100%; height: auto; border-radius: var(--r-img); box-shadow: var(--shadow); }
+.btn-full { width: 100%; }
+/* 租琴 */
+.rt-l { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; } @media (min-width: 800px) { .rt-l { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rt-i { display: flex; flex-direction: column; padding: 20px; border-radius: var(--r-img); background: var(--white); border-top: 3px solid var(--gold); box-shadow: var(--shadow); }
+.rt-i .btn { margin-top: auto; }
+.rt-for { margin: 0 0 .2em; font-size: var(--fs-sm); color: var(--gold-tx); letter-spacing: .1em; }
+.rt-p { margin: 0 0 10px; } .rt-p .price { font-size: 2rem; } .rt-p span { color: var(--t2); }
+.rt-i .facts { margin-bottom: 16px; }
+.rt-todo { margin-top: 16px; } .rt-more { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 18px; }
+/* 結帳示意 */
+.co button[disabled] { width: 100%; opacity: .55; cursor: not-allowed; }
+.co-side { padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--r-img); background: var(--soft); }
+/* GPT 第 1 輪：任務頁不要大首屏；選填收起來；按鈕 52px */
+.top-task { padding-block: clamp(1.25rem, 3vw, 2.5rem) 0; } .top-task .pg-name { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); margin-bottom: .2em; }
+.top-task + .sec { padding-top: clamp(1.25rem, 3vw, 2rem); }
+.bk-more { margin: 0 0 16px; border-top: 1px solid var(--hair-2); border-bottom: 1px solid var(--hair-2); }
+.bk-more summary { min-height: 52px; display: flex; align-items: center; cursor: pointer; font-weight: 700; } .bk-more[open] summary { margin-bottom: 8px; }
+.bk-go, .bk-done .btn { min-height: 52px; }
+.bk, .bk-done { box-shadow: none; }
+.rt-i { box-shadow: none; background: none; border-radius: 0; padding: 18px 0; border-bottom: 1px solid var(--hair-2); }
+.rt-l { column-gap: 32px; }
+.bk-more summary { list-style: none; justify-content: space-between; gap: 12px; min-height: 56px; } .bk-more summary::-webkit-details-marker { display: none; }
+.bk-more summary b { display: block; } .bk-more summary small { display: block; font-weight: 500; color: var(--t3); font-size: var(--fs-sm); }
+.bk-more summary .ic { flex: none; transition: transform .2s; color: var(--gold-tx); } .bk-more[open] summary .ic { transform: rotate(180deg); }
+
+.bk-all { margin: 0; padding: 0; border: 0; min-width: 0; }
+.bk-all[disabled] { opacity: .6; }
+.bk-done .btns { display: flex; flex-wrap: wrap; gap: 10px; }

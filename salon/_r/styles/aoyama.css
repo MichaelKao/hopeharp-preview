@@ -1,0 +1,77 @@
+/* v4 /hopeharp-preview/salon/aoyama/ 日本 Aoyama 踏板豎琴。從空白寫；class 前綴 ao-。只用 v4.css 的變數。 */
+@media (max-width: 420px) { .ao-top { padding-top: 6px; } .ao-top .crumbs { margin-bottom: 2px; } .ao-top h1 { font-size: 1.75rem; } .ao-top .lead { font-size: var(--fs-md); } .ao-top .btns { margin-top: 1em; } }
+
+/* 先弄清楚：事實表＋老師照片 */
+.ao-basics-g { display: grid; gap: 32px; }
+.ao-basics .facts > div { grid-template-columns: 6em 1fr; }
+.ao-basics .photo img { aspect-ratio: 4/5; object-fit: cover; object-position: 50% 40%; }
+@media (max-width: 999px) { .ao-basics .photo img { aspect-ratio: 5/4; object-position: 50% 45%; } }
+@media (min-width: 1000px) { .ao-basics-g { grid-template-columns: 1fr 420px; gap: 72px; align-items: start; } }
+
+/* 先聽：一支橫的、一支直的 */
+.ao-vids { display: grid; gap: 28px; }
+.ao-v { margin: 0; } .ao-v-tall .yt-frame { aspect-ratio: 9/16; }
+.ao-v figcaption { margin-top: 10px; color: var(--on-dark-2); font-size: var(--fs-sm); line-height: 1.6; } .ao-v figcaption b { display: block; font: 700 var(--fs-lg)/1.5 var(--serif); color: var(--on-dark); }
+.ao-v-tall { max-width: 260px; }
+@media (min-width: 760px) { .ao-vids { grid-template-columns: 1.778fr .5625fr; gap: 32px; max-width: 1000px; align-items: start; } .ao-v-tall { max-width: none; } }
+
+/* 13 款：三個系列，各一張表。窄螢幕把每一列排成一塊 */
+.ao-series { margin-top: clamp(1.75rem, 4vw, 3rem); }
+.ao-series h3 { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; margin-bottom: 12px; }
+.ao-series h3 > span { color: var(--red); font-size: 1.15em; } .ao-series h3 small { grid-column: 2; font: 500 var(--fs-sm)/1.6 var(--sans); letter-spacing: .02em; color: var(--t2); }
+.ao-tbl { border: 0; border-top: 1px solid var(--ink); border-radius: 0; background: none; }
+.ao-tbl thead th { background: none; color: var(--t3); font-weight: 500; }
+.ao-tbl tbody th { background: none; white-space: normal; font-weight: 400; min-width: 11em; } .ao-tbl tbody th b { display: block; font: 700 var(--fs-lg)/1.4 var(--serif); } .ao-tbl tbody th span { color: var(--t2); }
+.ao-tbl td { vertical-align: middle; } .ao-tbl td:not(:last-child) { white-space: nowrap; }
+.ao-tbl tr:last-child > td, .ao-tbl tr:last-child > th { border-bottom: 1px solid var(--hair); }
+@media (max-width: 899px) {
+  .ao-tbl { overflow: visible; } .ao-tbl table, .ao-tbl tbody, .ao-tbl tr, .ao-tbl th, .ao-tbl td { display: block; } .ao-tbl thead { display: none; }
+  .ao-tbl tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; padding: 14px 0 12px; border-bottom: 1px solid var(--hair); }
+  .ao-tbl tbody th, .ao-tbl td { padding: 0; border: 0 !important; min-width: 0; white-space: normal !important; }
+  .ao-tbl tbody th { grid-column: 1 / -1; margin-bottom: 6px; } .ao-tbl tbody th span { margin-left: 0; }
+  .ao-tbl td { padding: 2px 0; } .ao-tbl td::before { content: attr(data-l) "　"; color: var(--t3); font-size: var(--fs-xs); }
+  .ao-tbl td:last-child, .ao-tbl td:nth-child(4) { grid-column: 1 / -1; }
+}
+.ao-models-b { margin-top: 28px; }
+
+.ao-how-n { margin: 18px 0 0; }
+
+/* 修琴、估價、代賣＋型錄 */
+.ao-svc-g { display: grid; gap: 40px; }
+.ao-svc-b { margin-top: 22px; }
+.ao-pdf { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: start; padding-top: 22px; border-top: 1px solid var(--ink); }
+.ao-pdf h3 { font-size: var(--fs-lg); margin-bottom: .3em; } .ao-pdf p { color: var(--t2); }
+@media (max-width: 479px) { .ao-pdf { grid-template-columns: 1fr; } .ao-pl { width: 150px; } }
+@media (min-width: 1000px) { .ao-svc-g { grid-template-columns: 1.3fr 1fr; gap: 72px; align-items: start; } .ao-pdf { grid-template-columns: 160px 1fr; } }
+
+/* 問答＋延伸閱讀 */
+.ao-faq-g { display: grid; gap: 48px; } .ao-read { margin: 0; } .ao-read .door b { font: 700 var(--fs-md)/1.6 var(--serif); }
+@media (min-width: 1000px) { .ao-faq-g { grid-template-columns: 1.3fr 1fr; gap: 72px; align-items: start; } }
+
+/* ── 童話手繪層・第二輪（DESIGN-V4 第九、十節）。插畫只放在紙色／.soft 上，文字不壓在畫上 ── */
+/* 開頭：童話劇場的大場景（共用 .top-scene） */
+.ao-top .btns { margin-top: 1.1em; }
+@media (max-width: 420px) { .ao-top .scene-art img { height: 148px; } }
+@media (min-width: 1000px) { .ao-top .btns .btn { max-width: 100%; } }
+.ao-orn { padding-block: clamp(.75rem, 2vw, 1.5rem); }
+.ao-basics { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+/* 老師的照片＝圖版 */
+.ao-plate > img:not(.plate-sprig) { aspect-ratio: 4/5; object-fit: cover; object-position: 50% 40%; }
+@media (max-width: 999px) { .ao-plate { margin-top: 14px; } .ao-plate > img:not(.plate-sprig) { aspect-ratio: 5/4; object-position: 50% 45%; } }
+/* 先聽：紙色（一頁只留結尾一段深色） */
+.ao-v figcaption { color: var(--t2); } .ao-v figcaption b { color: var(--ink); }
+.ao-vids .yt { outline: 1px solid var(--bronze); outline-offset: 7px; } .ao-vids { padding: 8px; }
+/* 段落開頭的畫 */
+.ao-open .head { margin-bottom: 0; }
+@media (min-width: 800px) { .ao-open-s { grid-template-columns: 170px 1fr; } }
+.ao-orn + .sec { padding-top: clamp(1.5rem, 3.5vw, 3rem); }
+/* 型錄照＝型號圖版框 */
+.ao-pl { padding: 6px; } .ao-pl img { object-fit: contain; background: var(--white); }
+/* 桌機開頭：畫收小一點、往右靠，導言與按鈕收窄，字只落在乾淨的紙面上（不碰到畫邊的椅子與燈） */
+@media (min-width: 1000px) { .ao-top .scene-art { width: 100%; right: -6%; } .top.ao-top .w > .lead, .top.ao-top .w > .btns { max-width: 43%; } .ao-top .btns { display: grid; justify-items: start; } .ao-top h1 { max-width: 52%; } }
+@media (max-width: 599px) { .ao-top .btn-o.big { font-size: var(--fs-md); letter-spacing: .04em; padding-inline: .8em; } }
+/* 桌機大標：字級收一點，「日本 Aoyama 踏板豎琴：」排成一行，不把「踏板豎琴」拆開 */
+@media (min-width: 1000px) { .ao-top h1 { font-size: clamp(2.3rem, 3.8vw, 3.4rem); max-width: 54%; } }
+/* 900–999px 寬：場景圖檔只有 900px，不放大（共用規則在這一段會放大 3–5%） */
+@media (min-width: 900px) and (max-width: 999px) { .ao-top .scene-art { width: 900px; max-width: calc(100% + 16px); justify-self: end; margin-left: 0; } }
+@media (max-width: 480px) and (max-height: 760px) { .ao-top .scene-art img { height: 96px !important; } .ao-top h1 { margin-bottom: .25em; } }
