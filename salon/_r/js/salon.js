@@ -47,13 +47,15 @@
   if (hd) { const paint = () => hd.classList.toggle('is-scrolled', scrollY > 8); addEventListener('scroll', paint, { passive: true }); paint(); }
   const groups = [...d.querySelectorAll('[data-navg]')];
   const setOpen = (g, open) => { const b = g.querySelector('.nav-x'), sub = g.querySelector('.nav-sub'); if (!b || !sub) return; b.setAttribute('aria-expanded', String(open)); sub.hidden = !open; };
+  // 鍵盤正在選單裡操作（:focus-visible）才保護；滑鼠點過箭頭留下的焦點不算，不然選單會黏住
+  const kbIn = (g) => { try { return !!g.querySelector(':focus-visible'); } catch (_) { return g.contains(d.activeElement); } };
   const closeAll = (except) => groups.forEach((g) => { if (g !== except) setOpen(g, false); });
   groups.forEach((g) => {
     const b = g.querySelector('.nav-x'); let t = 0;
     b.addEventListener('click', () => { const open = Date.now() - (g._hov || 0) < 700 || b.getAttribute('aria-expanded') !== 'true'; // 滑鼠移過來剛打開，緊接著的點擊不要把它關掉
       closeAll(g); setOpen(g, open); });
-    g.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !groups.some((x) => x !== g && x.contains(d.activeElement) && !x.querySelector('.nav-sub').hidden)) { clearTimeout(t); closeAll(g); if (g.querySelector('.nav-sub').hidden) g._hov = Date.now(); setOpen(g, true); } });
-    g.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(() => { if (!g.contains(d.activeElement)) setOpen(g, false); }, 220); } });
+    g.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !groups.some((x) => x !== g && kbIn(x) && !x.querySelector('.nav-sub').hidden)) { clearTimeout(t); closeAll(g); if (g.querySelector('.nav-sub').hidden) g._hov = Date.now(); setOpen(g, true); } });
+    g.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(() => { if (!kbIn(g)) setOpen(g, false); }, 220); } });
     g.addEventListener('focusin', () => clearTimeout(t));
     g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget)) setOpen(g, false); });
   });
